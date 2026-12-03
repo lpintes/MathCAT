@@ -354,6 +354,23 @@ report the same grammar errors in every package.
   are still English `t:`. Still open for the units topic: the Slovak values of
   `CompoundUnitPlural`, `NumberlessUnitPlural` and `VariableBeforeUnitPlural`
   (Slovak needs case forms after numerals, which these keys alone cannot express).
+- Third upstream merge (2026-12-03, up to fcc2f047, merge 72006bcc): no
+  conflicts. Upstream b1c01a49 replaced the per-language `navigate.yaml` with
+  the shared `Rules/Languages/navigate.yaml`; navigation words now live in each
+  `definitions.yaml`. `sk/navigate.yaml` (an untranslated copy) is deleted.
+  The `en` changes were ported with `git merge-file` (base: `en` at the last
+  merge base, ours: `sk`, theirs: new `en`), which keeps our translations:
+  `calculus.yaml` now included before the fraction rules, `mmultiscripts`
+  rewrite (`default.yaml`), `blank-intent`, `invisible-operator-intent`,
+  `repeating-decimal` and MathJax arrows (`general.yaml`), ㏂ ㏘ ⏦
+  (`unicode-full.yaml`), comments and the dropped `partial-derivative` prefix
+  (`definitions.yaml`), new `SharedRules/elem-math.yaml` (copy of `en`). Tests
+  merged the same way (`"en"` replaced by `"sk"`), new `elem_math.rs` and
+  `intent/w3c.rs`. sk tests 190 pass / 470 fail of 660; nothing that passed
+  before fails. Untranslated new work: `elem-math.yaml` and its definitions
+  block, the navigation words in `definitions.yaml`, texts in `calculus.yaml`.
+  Pitfall: the Edit tool silently drops Private Use Area characters (the
+  MathJax arrows U+E4xx); check such lines byte by byte against `en`.
 
 ## Findings and dead ends
 
