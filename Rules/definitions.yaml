@@ -66,7 +66,28 @@
   }
 
 - NavigationParts: {
-    # this should be defined for each translation; a default empty value is here to ensure the mapping exists
+    # The parts of a notation that can be navigated to, for each intent (or MathML element) name.
+    # The names are English: they are the keys of PartNames in each language's definitions.yaml, which has the spoken words.
+    "large-op": "base; lower limit; upper limit",
+    "mfrac": "numerator; denominator",
+    "fraction": "numerator; denominator",
+    "msqrt": "root",
+    "square-root": "root",
+    "mroot": "root; root index",
+    "root": "root; root index",
+    "msub": "base; subscript",
+    "sub": "base; subscript",
+    "logarithm-with-base": "base",
+    "indexed-by": "base; subscript",
+    "msup": "base; superscript",
+    "say-super": "base; superscript",
+    "skip-super": "base; superscript",
+    "power": "base; exponent",
+    "msubsup": "base; subscript; superscript",
+    "munder": "base; under limit",
+    "mover": "base; upper limit",
+    "munderover": "base; under limit; upper limit",
+    "mlongdiv": "divisor; result; dividend",
   }
 
   # ---------------- Large Operators  ----------------------------------
@@ -93,13 +114,14 @@
     "arccot", "arccotan", "arccotanh", "arccoth",
     "arccsc", "arccsch", "arcsec", "arcsech", "arcsin", "arcsinh",
     "arctan", "arctang", "arctanh",
-    "exp", "Exp", "expt", "arg", "im", "Im", "ℑ", re", "Re", "ℜ", "Pr", "cis",
+    "exp", "Exp", "expt", "arg", "im", "Im", "ℑ", "re", "Re", "ℜ", "Pr", "cis",
     "gcd", "lcm",
     "min", "max", "deg", "det", "rank", "rg", "sgn",
     "dim", "hom", "ker", "tr", "rot", "div",
     "Dim", "Hom", "Ker", "Tr",
     "inf", "lim", "liminf", "limsup", "sup",
     "injlim", "projlim", "inj lim", "proj lim",
+    "lim\u2006sup", "lim\u2006inf", "inj\u2006lim", "proj\u2006lim",   # MathJax writes these with U+2006 between the words
 
     # these come from the nemeth book (Rule XVII)
     "arc",
@@ -213,7 +235,7 @@
     "↼", "↽", "↾", "↿", "⇀", "⇁", "⇂", "⇃", "⇋", "⇌", "⥊", "⥋", "⥌", "⥍", "⥎",
     "⥏", "⥐", "⥑", "⥒", "⥓", "⥔", "⥕", "⥖", "⥗", "⥘", "⥙", "⥚", "⥛", "⥜", "⥝",
     "⥞", "⥟", "⥠", "⥡", "⥢", "⥣", "⥤", "⥥", "⥦", "⥧", "⥨", "⥩", "⥪", "⥫", "⥬",
-    "🣒", "🣓", "🣔",                         # 0x1f8d2 - 0x1f8d4 (Unicode 17 equilibrium arrows)
+    "🣑", "🣒", "🣓", "🣔",                  # 0x1f8d1 - 0x1f8d4 (Unicode 17 equilibrium arrows)
   }
 
   # these come from SRE's ts\semantic_tree\semantic_attr.ts file
@@ -238,5 +260,10 @@
     "⊏", "⊐", "⊑", "⊒", "⪽", "⪾", "⪿", "⫀", "⫁", "⫂", "⫃", "⫄", "⫅", "⫆",
     "⫇", "⫈", "⫉", "⫊", "⫋", "⫌", "⫍", "⫎", "⫏", "⫐", "⫑", "⫒", "⫓", "⫔",
     "⫕", "⫖", "⫗", "⫘", "⋐", "⋑", "⋪", "⋫", "⋬", "⋭", "⊲", "⊳", "⊴", "⊵",
+  }
+
+- BrailleMessages: {
+    "LongDivisionNotSupported": "Long division encountered but not supported",
+    "ElementaryMathNotSupported": "Elementary math encountered but not supported",
   }
 

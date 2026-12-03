@@ -6,9 +6,11 @@
 //! * `IsNode(node, kind)`:  returns true if the node matches the "kind".
 //!   Valid values are "leaf", "2D", "simple", "common_fraction", "trig_name".
 //! * `ToOrdinal(number, fractional, plural)`: converts the number to an ordinal (e.g, third)
-//!   * `number` -- the number to translate
+//!   * `number` -- the number to translate, as a node or a numeric expression such as `sum(...)`
 //!   * `fractional` -- true if this is a fractional ordinal (e.g, "half")
 //!   * `plural` -- true if answer should be plural
+//! * `ToCardinal(number)`: converts the number to a cardinal word (e.g, three), for 0 to 999
+//!   * `number` -- the number to translate, as a node or a numeric expression. Other values are returned unchanged.
 //! * `ToCommonFraction(mfrac)` -- converts the fraction to an ordinal version (e.g, 2 thirds)
 //! * `IsLargeOp(node)` -- returns true if the node is a large operator (e.g, integral or sum)
 //! * `IsBracketed(node, left, right, requires_comma)` -- returns true if the first/last element in the mrow match `left`/`right`.
@@ -29,7 +31,7 @@ use log::debug;
 use std::thread::LocalKey;
 use phf::phf_set;
 use sxd_xpath_no_unsafe::function::Error as XPathError;
-use crate::canonicalize::{as_element, name, get_parent, MATHML_FROM_NAME_ATTR};
+use crate::canonicalize::{as_element, name, get_parent, MATHML_FROM_NAME_ATTR, LongDivLayout};
 
 // useful utility functions
 // note: child of an element is a ChildOfElement, so sometimes it is useful to have parallel functions,
@@ -393,6 +395,15 @@ impl ToOrdinal {
         });
     }
 
+    /// Ordinal words for a computed number, such as the XPath `sum()` of several orders.
+    fn from_number(number: f64, fractional: bool, plural: bool) -> String {
+        if number.is_finite() && number >= 0.0 && number.fract() == 0.0 && number <= u64::MAX as f64 {
+            let text = format!("{}", number as u64);
+            return ToOrdinal::convert(&text, fractional, plural).unwrap_or(text);
+        }
+        return number.to_string();
+    }
+
     /**
      * Translates a number of up to twelve digits into a string representation.
      *   number -- the number to translate
@@ -580,6 +591,65 @@ impl ToOrdinal {
     }
 }
 
+struct ToCardinal;
+impl ToCardinal {
+    /// Cardinal words for a plain integer from 0 to 999 (e.g, "three", "twenty five").
+    /// Anything else (larger numbers, decimals, non-digits) is returned unchanged.
+    fn convert(number: &str) -> String {
+        if number.is_empty() || number.len() > 3 || !number.bytes().all(|byte| byte.is_ascii_digit()) {
+            return number.to_string();
+        }
+        return SPEECH_DEFINITIONS.with(|definitions| {
+            let definitions = definitions.borrow();
+            let words = [
+                definitions.get_vec("NumbersHundreds")?,
+                definitions.get_vec("NumbersTens")?,
+                definitions.get_vec("NumbersOnes")?,
+            ];
+            let padded = format!("{:0>3}", number);
+            let digits = padded.bytes()
+                        .map(|byte| (byte - b'0') as usize)
+                        .collect::<Vec<usize>>();
+            return ToOrdinal::hundreds_to_words(&digits, &words);
+        }).unwrap_or_else(|| number.to_string());
+    }
+
+    /// Cardinal words for a computed number, such as the XPath `count()` or a literal.
+    fn from_number(number: f64) -> String {
+        if number.is_finite() && number >= 0.0 && number.fract() == 0.0 && number <= 999.0 {
+            return ToCardinal::convert(&format!("{}", number as u64));
+        }
+        return number.to_string();
+    }
+}
+
+impl Function for ToCardinal {
+    // convert a node or number to a cardinal number word
+    fn evaluate<'d>(&self,
+                        _context: &context::Evaluation<'_, 'd>,
+                        args: Vec<Value<'d>>)
+                        -> Result<Value<'d>, Error>
+    {
+        let mut args = Args(args);
+        if let Err(e) = args.exactly(1) {
+            return Err( XPathError::Other { what: format!("ToCardinal requires 1 arg: {e}") });
+        };
+        let argument = args.0.pop().ok_or(XPathError::ArgumentMissing)?;
+        if let Value::Number(number) = argument {
+            return Ok(Value::String(ToCardinal::from_number(number)));
+        }
+        let Value::Nodeset(nodes) = argument else {
+            return Err(XPathError::Other { what: "ToCardinal: argument must be a node or a number".to_string() });
+        };
+        let node = validate_one_node(nodes, "ToCardinal")?;
+        return match node {
+            Node::Text(t) => Ok( Value::String(ToCardinal::convert(as_str!(t.text()))) ),
+            Node::Element(e) => Ok( Value::String(ToCardinal::convert(&get_text_from_element(e))) ),
+            _   =>  Err( Error::ArgumentNotANodeset{actual: ArgumentType::String} ),
+        }
+    }
+}
+
 impl Function for ToOrdinal {
     // convert a node to an ordinal number
     fn evaluate<'d>(&self,
@@ -597,7 +667,14 @@ impl Function for ToOrdinal {
             plural = args.pop_boolean()?;
             fractional = args.pop_boolean()?;
         }
-        let node = validate_one_node(args.pop_nodeset()?, "ToOrdinal")?;
+        let argument = args.0.pop().ok_or(XPathError::ArgumentMissing)?;
+        if let Value::Number(number) = argument {
+            return Ok(Value::String(ToOrdinal::from_number(number, fractional, plural)));
+        }
+        let Value::Nodeset(nodes) = argument else {
+            return Err(XPathError::Other { what: "ToOrdinal: argument must be a node or a number".to_string() });
+        };
+        let node = validate_one_node(nodes, "ToOrdinal")?;
         return match node {
             Node::Text(t) =>  Ok( Value::String(
                 match ToOrdinal::convert(as_str!(t.text()), fractional, plural) {
@@ -1007,7 +1084,9 @@ impl DistanceFromLeaf {
                 return distance;
             }
             let children = element.children();
-            assert!(!children.is_empty());
+            if children.is_empty() {
+                return distance;        // not a leaf, but it can't be zoomed into (e.g., msline or an empty mrow)
+            }
             element = as_element( if use_left_side {children[0]} else {children[children.len()-1]} );
             distance += 1;
         }
@@ -1115,6 +1194,140 @@ impl Function for EdgeNode {
 
         // FIX: should having a non-element be an error instead??
         return Err(Error::Other { what: format!("EdgeNode: first arg '{node:?}' is not a node") });
+    }
+}
+
+/// LongDivNeighbor(node, direction)
+/// `node` is a child of `mlongdiv`: the divisor, the result (quotient), or a row of the stack (the dividend and the rows under it).
+/// Returns the child of the `mlongdiv` that is drawn next to it, which depends upon its [`LongDivLayout`]:
+/// - "left" or "right": the one next to it on the same line;
+/// - "line-start" or "line-end": the first or last one on the same line (which might be `node`);
+/// - "first": the first one in reading order (the first part drawn, whatever `node` is);
+/// - "previous" or "next": the one before or after it in reading order (left to right on a line, then the lines top to bottom);
+/// - "up" or "down": the one drawn above or below it.
+///
+/// The result is empty if there isn't one (or `node` isn't a child of `mlongdiv`).
+pub struct LongDivNeighbor;
+impl LongDivNeighbor {
+    /// The lines of a long division from top to bottom, each with the indices of the children of `mlongdiv` on it, from left
+    /// to right. The divisor is child 0, the result child 1, and the dividend child 2. The other children are each on their
+    /// own line, except for the first row under the dividend when the result is beside the stack.
+    fn lines(mlongdiv: Element, layout: LongDivLayout) -> Vec<Vec<usize>> {
+        let children: Vec<Element> = mlongdiv.children().iter().filter_map(|child| child.element()).collect();
+        if children.len() < 3 {
+            return (0..children.len()).map(|i| vec![i]).collect();
+        }
+        let mut lines: Vec<Vec<usize>> = match layout {
+            LongDivLayout::ResultOnTop { is_divisor_left: true } => vec![vec![1], vec![0, 2]],
+            LongDivLayout::ResultOnTop { is_divisor_left: false } => vec![vec![1], vec![2, 0]],
+            LongDivLayout::ResultBesideStack { is_left: true } => vec![vec![0, 2]],
+            LongDivLayout::ResultBesideStack { is_left: false } => vec![vec![2, 0]],
+            LongDivLayout::OneLine { is_divisor_first: true } => vec![vec![0, 2, 1]],
+            LongDivLayout::OneLine { is_divisor_first: false } => vec![vec![2, 0, 1]],
+        };
+        // the result is beside the first row under the dividend (lines and carries are drawn with a row, not as rows)
+        let row_beside_result = match layout {
+            LongDivLayout::ResultBesideStack { .. } =>
+                Some( (3..children.len()).find(|&i| !matches!(as_str!(name(children[i])), "msline" | "mscarries")) ),
+            _ => None,
+        };
+        for i in 3..children.len() {
+            match layout {
+                LongDivLayout::ResultBesideStack { is_left } if row_beside_result == Some(Some(i)) =>
+                    lines.push( if is_left {vec![1, i]} else {vec![i, 1]} ),
+                _ => lines.push(vec![i]),
+            }
+        }
+        if row_beside_result == Some(None) {
+            lines.push(vec![1]);        // there isn't a row under the dividend
+        }
+        return lines;
+    }
+
+    fn neighbor<'a>(node: Element<'a>, direction: &str) -> Option<Element<'a>> {
+        let parent = node.parent()?.element()?;
+        if name(parent) != "mlongdiv" {
+            return None;
+        }
+        let children: Vec<Element> = parent.children().iter().filter_map(|child| child.element()).collect();
+        let index = children.iter().position(|&child| child == node)?;
+        let layout = LongDivLayout::of(parent);
+        let neighbor_index = match direction {
+            "left" | "right" => {
+                let lines = LongDivNeighbor::lines(parent, layout);
+                let line = lines.iter().find(|line| line.contains(&index))?;
+                let i = line.iter().position(|&i| i == index)?;
+                if direction == "left" {line.get(i.checked_sub(1)?).copied()} else {line.get(i + 1).copied()}
+            },
+            "line-start" | "line-end" => {
+                let lines = LongDivNeighbor::lines(parent, layout);
+                let line = lines.iter().find(|line| line.contains(&index))?;
+                if direction == "line-start" {line.first().copied()} else {line.last().copied()}
+            },
+            "first" => LongDivNeighbor::lines(parent, layout).into_iter().flatten().next(),
+            "previous" | "next" => {
+                let order: Vec<usize> = LongDivNeighbor::lines(parent, layout).into_iter().flatten().collect();
+                let i = order.iter().position(|&i| i == index)?;
+                if direction == "previous" {order.get(i.checked_sub(1)?).copied()} else {order.get(i + 1).copied()}
+            },
+            "up" | "down" => LongDivNeighbor::vertical(layout, children.len(), index, direction == "down"),
+            _ => None,
+        };
+        return neighbor_index.map(|i| children[i]);
+    }
+
+    /// The index of the child of `mlongdiv` that is drawn above (or below, if `is_down`) child `index`, when there are `n` children.
+    /// The rows of the stack (the dividend, child 2, and the rows under it) are in order. When the result is on top, it is above
+    /// the dividend; when it is beside the stack, it is below the divisor. Otherwise, nothing is above or below the divisor and result.
+    fn vertical(layout: LongDivLayout, n: usize, index: usize, is_down: bool) -> Option<usize> {
+        let is_result_on_top = matches!(layout, LongDivLayout::ResultOnTop { .. });
+        let is_result_beside_stack = matches!(layout, LongDivLayout::ResultBesideStack { .. });
+        let neighbor = match index {
+            0 => if is_result_beside_stack && is_down {Some(1)} else {None},
+            1 => if is_result_on_top {if is_down {Some(2)} else {None}} else if is_result_beside_stack && !is_down {Some(0)} else {None},
+            2 => if is_down {Some(3)} else if is_result_on_top {Some(1)} else {None},
+            _ => if is_down {Some(index + 1)} else {Some(index - 1)},
+        };
+        return neighbor.filter(|&i| i < n);
+    }
+}
+
+/// IsBlank(node)
+/// True if the text of `node` is only spaces (including no-break spaces), as it is for a blank cell of elementary math
+/// (e.g., `<none/>`, or an `mtext` with a no-break space). False if `node` is empty.
+pub struct IsBlank;
+impl Function for IsBlank {
+    fn evaluate<'d>(&self,
+                        _context: &context::Evaluation<'_, 'd>,
+                        args: Vec<Value<'d>>)
+                        -> Result<Value<'d>, Error>
+    {
+        let mut args = Args(args);
+        args.exactly(1)?;
+        let nodes = args.pop_nodeset()?;
+        let is_blank = nodes.document_order_first()
+            .is_some_and(|node| node.string_value().chars().all(|ch| matches!(ch, ' ' | '\u{00A0}' | '\u{202F}')));
+        return Ok( Value::Boolean(is_blank) );
+    }
+}
+
+impl Function for LongDivNeighbor {
+    fn evaluate<'d>(&self,
+                        _context: &context::Evaluation<'_, 'd>,
+                        args: Vec<Value<'d>>)
+                        -> Result<Value<'d>, Error>
+    {
+        let mut args = Args(args);
+        args.exactly(2)?;
+        let direction = args.pop_string()?.to_lowercase();
+        let nodes = args.pop_nodeset()?;
+        let mut node_set = Nodeset::new();
+        if nodes.size() == 1 &&
+           let Some(Node::Element(e)) = nodes.iter().next() &&
+           let Some(neighbor) = LongDivNeighbor::neighbor(e, &direction) {
+            node_set.add(neighbor);
+        }
+        return Ok( Value::Nodeset(node_set) );
     }
 }
 
@@ -2522,6 +2735,7 @@ pub fn register_mathcat_xpath_functions(context: &mut Context) {
     context.set_function("NeedsToBeGrouped", crate::braille::NeedsToBeGrouped);
     context.set_function("IsNode", IsNode);
     context.set_function("ToOrdinal", ToOrdinal);
+    context.set_function("ToCardinal", ToCardinal);
     context.set_function("ToCommonFraction", ToCommonFraction);
     context.set_function("IsBracketed", IsBracketed);
     context.set_function("IsInDefinition", IsInDefinition);
@@ -2531,6 +2745,8 @@ pub fn register_mathcat_xpath_functions(context: &mut Context) {
     context.set_function("IFTHENELSE", IfThenElse);
     context.set_function("DistanceFromLeaf", DistanceFromLeaf);
     context.set_function("EdgeNode", EdgeNode);
+    context.set_function("LongDivNeighbor", LongDivNeighbor);
+    context.set_function("IsBlank", IsBlank);
     context.set_function("SpeakIntentName", SpeakIntentName);
     context.set_function("IntentFunctionUseArityPath", IntentFunctionUseArityPath);
     context.set_function("IntentFunctionGlueBefore", IntentFunctionGlueBefore);
@@ -2686,6 +2902,23 @@ mod tests {
         assert_eq!("nine billion eight hundred seventy six million five hundred forty three thousand two hundred tenths", ToOrdinal::convert("9876543210", true, true).unwrap());
         assert_eq!("nine billion five hundred forty three thousand two hundred tenths", ToOrdinal::convert("9000543210", true, true).unwrap());
         assert_eq!("zeroth", ToOrdinal::convert("00000", false, false).unwrap());
+        return Ok( () );
+        });
+    }
+
+    #[test]
+    fn cardinal_words() -> Result<()> {
+        // ToCardinal is used for repetition counts such as "three times"; larger numbers are left as digits.
+        return xpath_test(|| {
+        init_word_list()?;
+        assert_eq!("zero", ToCardinal::convert("0"));
+        assert_eq!("three", ToCardinal::convert("3"));
+        assert_eq!("twelve", ToCardinal::convert("12"));
+        assert_eq!("twenty five", ToCardinal::convert("25"));
+        assert_eq!("one hundred", ToCardinal::convert("100"));
+        assert_eq!("one hundred one", ToCardinal::convert("101"));
+        assert_eq!("1000", ToCardinal::convert("1000"));
+        assert_eq!("2.5", ToCardinal::convert("2.5"));
         return Ok( () );
         });
     }

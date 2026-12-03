@@ -295,6 +295,29 @@
   - T: "乗"      # phrase(x is raised to the 'power' 4)
   - pause: short
 
+- name: metre-unit-squared-or-cubed   # audit-ignore: a metre unit squared or cubed is one word in Japanese, 平方メートル and 立方メートル (計量法), not メートル の 2 乗
+  tag: power
+  match:
+  - "*[2][self::m:mn][.='2' or .='3'] and $ClearSpeak_Exponents = 'Auto' and"
+  # a metre unit, with or without an SI prefix (the same lookup as the unit rule in SharedRules/general.yaml)
+  - "*[1][(self::m:unit or contains(@data-intent-property, ':unit:')) and not(*) and"
+  - "     not($Verbosity = 'Terse' and string-length(.) = 1) and"
+  - "     DefinitionValue(., 'Speech', 'UnitsWithoutPrefixes') = '' and DefinitionValue(., 'Speech', 'EnglishUnits') = '' and"
+  - "     DefinitionValue(., 'Speech', 'CurrencySymbols') = '' and"
+  - "     (.='m' or"
+  - "      DefinitionValue(., 'Speech', 'SIUnits') = '' and"
+  - "      (substring(., 1, 2) = 'da' and substring(., 3) = 'm' or"
+  - "       string-length(.) = 2 and substring(., 2) = 'm' and DefinitionValue(substring(., 1, 1), 'Speech', 'SIPrefixes') != ''))] and"
+  # not inside :literal: that keeps の 2 乗
+  - "not(ancestor-or-self::*[contains(@data-intent-property, ':literal:')] or *[1][contains(@data-intent-property, ':literal:')])"
+  replace:
+  - bookmark: "*[2]/@id"
+  - test:
+      if: "*[2][.='2']"
+      then: [TC: "平方"]      # phrase(5 'square' metres)
+      else: [TC: "立方"]      # phrase(5 'cubic' metres)
+  - x: "*[1]"
+
 - name: squared
   tag: power
   match: "*[2][self::m:mn][.='2'] and $ClearSpeak_Exponents = 'Auto'"
@@ -311,9 +334,9 @@
   - bookmark: "*[2]/@id"
   - T: "の 3 乗"      # phrase(5 'cubed' equals 125)
 
-- name: simple-integer
+- name: simple-integer   # audit-ignore: Japanese has no ordinal exponent, so a decimal exponent is read 乗 too (x の 2.0 乗), as in SimpleSpeak
   tag: power
-  match: "*[2][self::m:mn][not(contains(., '.'))]"
+  match: "*[2][self::m:mn]"
   replace:
   - x: "*[1]"
   - T: "の"      # phrase(2 raised 'to the' power 7)
@@ -728,6 +751,25 @@
   replace:
   - T: "掛ける"      # phrase(5 'times' 3 equals 15)
 
+# With AndSoOn, "1, 2, 3, …, 20" is read 3 以下同様に 20 まで (en: "3 and so on up to 20").
+# The "…" rule can only say 以下同様に before the last item, so まで is said here after it.
+# Only when the "…" is followed by a comma and one last item (not a sum like x₁+x₂+…+xₙ), and not when
+# the last item is a relation (x₁, …, xₙ > 0 would say まで after the 0).
+- name: ellipses-and-so-on-up-to
+  tag: mrow
+  match:
+  - "$ClearSpeak_Ellipses = 'AndSoOn' and *[1][.!='…'] and count(*[.='…']) = 1 and"
+  - "*[.='…']/following-sibling::*[1][self::m:mo and .=','] and"
+  - "count(*[.='…']/following-sibling::*[not(self::m:mo and .=',')]) = 1 and"
+  - "*[last()][not(self::m:mo and .=',') and"
+  - "  not(self::m:mrow and *[self::m:mo and (IsInDefinition(., 'ComparisonOperators') or"
+  - "      IsInDefinition(., 'SubsetOperators') or IsInDefinition(., 'Arrows'))])]"
+  replace:
+  - insert:
+      nodes: "*"
+      replace: [pause: auto]
+  - T: "まで"      # phrase(1, 2, 3, and so on 'up to' 20)
+
 - name: no-say-parens
   tag: mrow
   match:
@@ -749,4 +791,5 @@
 - include: "SharedRules/geometry.yaml"
 - include: "SharedRules/linear-algebra.yaml"
 - include: "SharedRules/general.yaml"
+- include: "SharedRules/elem-math.yaml"
 - include: "SharedRules/default.yaml"

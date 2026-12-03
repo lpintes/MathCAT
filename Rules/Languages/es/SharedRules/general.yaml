@@ -10,6 +10,76 @@
 
 # number-sets are a little messy in that the base was converted to a number-set, so we have to match that (simple) case last
 
+# Hora y fecha con intent (":time", ":date"): MathCAT las dice en palabras para que el texto,
+# cualquier voz y el braille digan lo mismo. Base: la lectura de la voz del MathCAT Demo
+# ("las nueve y media", "las doce y 21 de la noche", "uno de enero de dos mil").
+- name: hora
+  tag: [mtext, mn, mi]
+  match: "contains(@data-intent-property, ':time:') and not(ancestor-or-self::*[contains(@data-intent-property, ':literal:')]) and
+          string-length(substring-before(translate(., ' ', ''), ':')) >= 1 and
+          string-length(substring-before(translate(., ' ', ''), ':')) <= 2"
+  variables:
+  - T: "translate(., ' ', '')"
+  - Resto: "substring-after(translate(., ' ', ''), ':')"
+  - H: "number(substring-before(translate(., ' ', ''), ':'))"
+  - M: "number(IfThenElse(contains(substring-after(translate(., ' ', ''), ':'), ':'), substring-before(substring-after(translate(., ' ', ''), ':'), ':'), substring-after(translate(., ' ', ''), ':')))"
+  - S: "IfThenElse(contains(substring-after(translate(., ' ', ''), ':'), ':'), number(substring-after(substring-after(translate(., ' ', ''), ':'), ':')), -1)"
+  replace:
+  - bookmark: "@id"
+  - test:
+      # hora imposible (25:70) o mal escrita: se dice el texto tal cual
+      if: "not($H >= 0 and $H < 24 and $M >= 0 and $M < 60 and $S < 60)"
+      then: [x: "text()"]
+      else:
+      - test:
+        - if: "$H = 1"
+          then: [T: "la una"]                    # la una (no "la uno")
+        - else_if: "$H = 0"
+          then: [T: "las", x: "12"]              # 0:21 = las 12 y 21 de la noche
+          else: [T: "las", x: "$H"]
+      - test:
+        - if: "$M = 0"
+          then: []
+        - else_if: "$H < 13 and $M = 15"
+          then: [T: "y cuarto"]
+        - else_if: "$H < 13 and $M = 30"
+          then: [T: "y media"]
+          else: [T: "y", x: "$M"]
+      - test:
+          if: "$H = 0"
+          then: [T: "de la noche"]
+      - test:
+        - if: "$S = 1"
+          then: [T: "con", x: "1", T: "segundo"]
+        - else_if: "$S >= 0"
+          then: [T: "con", x: "$S", T: "segundos"]
+
+- name: fecha
+  tag: [mtext, mn, mi]
+  match: "contains(@data-intent-property, ':date:') and not(ancestor-or-self::*[contains(@data-intent-property, ':literal:')]) and
+          (contains(., '/') or contains(., '-'))"
+  variables:
+  - Sep: "IfThenElse(contains(., '/'), '/', '-')"
+  replace:
+  - with:
+      variables:
+      - P1: "substring-before(translate(., ' ', ''), $Sep)"
+      - P2: "substring-before(substring-after(translate(., ' ', ''), $Sep), $Sep)"
+      - P3: "substring-after(substring-after(translate(., ' ', ''), $Sep), $Sep)"
+      replace:
+      - with:
+          variables:
+          # año con 4 cifras al principio (1981-01-02) o al final (02/01/1981)
+          - D: "number(IfThenElse(string-length($P1) = 4, $P3, $P1))"
+          - Mes: "DefinitionValue(string(number($P2)), 'Speech', 'MonthNames')"
+          - A: "number(IfThenElse(string-length($P1) = 4, $P1, $P3))"
+          replace:
+          - bookmark: "@id"
+          - test:
+              if: "$Mes != '' and $D >= 1 and $D <= 31 and (string-length($P1) = 4 or string-length($P3) = 4)"
+              then: [x: "$D", T: "de", x: "$Mes", T: "de", x: "$A"]
+              else: [x: "text()"]
+
 - name: one-sided-limit
   # "x → 0⁻" se lee "x tiende a 0 por la izquierda"; "x → 0⁺", "x tiende a 0 por la derecha"
   tag: [say-super, msup, power]
@@ -21,11 +91,51 @@
       then: [T: "por la derecha"]      # phrase(x tiende a 0 'por la derecha')
       else: [T: "por la izquierda"]    # phrase(x tiende a 0 'por la izquierda')
 
+- name: min-max-con-condicion
+  # \min_{x∈A} f(x): la condición va al final, como se dice: "el mínimo de f de x cuando x pertenece a A"
+  # (el nombre lo dice la regla "min-max-nombre", así la navegación encuentra cada parte)
+  tag: mrow
+  match: "count(*) >= 3 and *[1][self::m:munder][contains('|min|max|sup|inf|', concat('|', translate(*[1], 'íá \u00A0\u2009\u2061', 'ia'), '|'))] and *[2][.='\u2061'] and not(ancestor-or-self::*[contains(@data-intent-property, ':literal:')])"   # en modo literal (navegación) se lee con las reglas generales
+  replace:
+  - x: "*[1]"
+  - T: "de"      # phrase(el mínimo 'de' f de x)
+  - x: "*[position() > 2]"
+  - pause: short
+  - T: "cuando"      # phrase(el mínimo de f de x 'cuando' x pertenece a A)
+  - x: "*[1]/*[2]"
+  - pause: short
+
+- name: min-max-nombre
+  # el munder de "min-max-con-condicion": solo el nombre; la condición se dice al final
+  tag: munder
+  variables: [Op: "translate(*[1], 'íá \u00A0\u2009\u2061', 'ia')"]
+  match: "contains('|min|max|sup|inf|', concat('|', translate(*[1], 'íá \u00A0\u2009\u2061', 'ia'), '|')) and following-sibling::*[1][.='\u2061'] and following-sibling::*[2] and not(preceding-sibling::*) and not(ancestor-or-self::*[contains(@data-intent-property, ':literal:')])"
+  replace:
+  - bookmark: "@id"
+  - test:
+      if: "$Verbosity='Terse'"
+      then:
+      - test:
+        - if: "$Op='min'"
+          then: [T: "mín"]      # phrase('mín' de f de x)
+        - else_if: "$Op='max'"
+          then: [T: "máx"]      # phrase('máx' de f de x)
+        - else: [x: "$Op"]
+      else:
+      - test:
+        - if: "$Op='min'"
+          then: [T: "el mínimo"]      # phrase('el mínimo' de f de x)
+        - else_if: "$Op='max'"
+          then: [T: "el máximo"]      # phrase('el máximo' de f de x)
+        - else_if: "$Op='sup'"
+          then: [T: "el supremo"]      # phrase('el supremo' de f de x)
+        - else: [T: "el ínfimo"]      # phrase('el ínfimo' de f de x)
+
 - name: limite-con-tilde
   # "lím", "lím sup" y "lím inf" escritos con tilde: Rules/Intent solo reconoce "lim", así que se leen aquí
   tag: munder
-  variables: [Base: "translate(*[1], ' \u00A0\u2061', '')"]
-  match: "($Base='lím' or $Base='límsup' or $Base='líminf') and not(ancestor-or-self::*[contains(@data-intent-property, ':literal:')])"   # en modo literal (navegación) se lee con las reglas generales
+  variables: [Base: "translate(*[1], ' \u00A0\u2004\u2005\u2006\u2009\u200A\u2061', '')"]
+  match: "($Base='lím' or $Base='límsup' or $Base='líminf' or $Base='límínf') and not(ancestor-or-self::*[contains(@data-intent-property, ':literal:')])"   # en modo literal (navegación) se lee con las reglas generales
   replace:
   - test:
       if: "$Verbosity!='Terse'"
@@ -33,7 +143,7 @@
   - test:
     - if: "$Base='límsup'"
       then: [T: "límite superior cuando"]
-    - else_if: "$Base='líminf'"
+    - else_if: "$Base='líminf' or $Base='límínf'"
       then: [T: "límite inferior cuando"]
       else: [T: "límite cuando"]
   - x: "*[2]"

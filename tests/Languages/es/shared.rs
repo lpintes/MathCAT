@@ -67,6 +67,46 @@ fn ordinals() -> Result<()> {
 }
 
 #[test]
+fn limit_sup_inf() -> Result<()> {
+    // \limsup y \liminf: "límite superior/inferior" (Rules/Intent los llama limit-sup y limit-inf), con "de" como lim
+    let sup = "<math><munder><mo>lim sup</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><msub><mi>a</mi><mi>n</mi></msub></math>";
+    let inf = "<math><munder><mo>lim&#x2009;inf</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><msub><mi>a</mi><mi>n</mi></msub></math>";
+    let mi = "<math><munder><mi>limsup</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><msub><mi>a</mi><mi>n</mi></msub></math>";
+    test("es", "ClearSpeak", sup, "el límite superior cuando n tiende a infinito, de a sub n")?;
+    test("es", "SimpleSpeak", inf, "el límite inferior cuando n tiende a infinito, de a sub n")?;
+    test("es", "ClearSpeak", mi, "el límite superior cuando n tiende a infinito, de a sub n")?;
+    test_prefs("es", "SimpleSpeak", vec![("Verbosity", "Terse")], sup, "lím sup cuando n tiende a infinito; a sub n")?;
+    return Ok(());
+}
+
+#[test]
+fn min_max_with_condition() -> Result<()> {
+    // la condición va al final, como se dice: "el mínimo de f de x cuando x pertenece a A"
+    let min = "<math><munder><mo movablelimits=\"true\">min</mo><mrow><mi>x</mi><mo>∈</mo><mi>A</mi></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>";
+    let sup = "<math><munder><mo movablelimits=\"true\">sup</mo><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>";
+    let plus = "<math><munder><mo movablelimits=\"true\">min</mo><mrow><mi>x</mi><mo>∈</mo><mi>A</mi></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mn>1</mn></math>";
+    test("es", "ClearSpeak", min, "el mínimo de f de x, cuando x pertenece a mayúscula a")?;
+    test("es", "SimpleSpeak", sup, "el supremo de f de x, cuando x es mayor que 0")?;
+    test("es", "ClearSpeak", plus, "el mínimo de f de x, cuando x pertenece a mayúscula a; más 1")?;
+    test_prefs("es", "SimpleSpeak", vec![("Verbosity", "Terse")], min, "mín de f x, cuando x pertenece a mayúscula a")?;
+    return Ok(());
+}
+
+#[test]
+fn accented_operators_babel() -> Result<()> {
+    // babel en español escribe lím, lím sup, lím ínf, mín, máx e ínf con tilde
+    let lim = |op: &str| format!("<math><munder><mo>{op}</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><msub><mi>a</mi><mi>n</mi></msub></math>");
+    let op = |op: &str| format!("<math><munder><mo movablelimits=\"true\">{op}</mo><mrow><mi>x</mi><mo>∈</mo><mi>A</mi></mrow></munder><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>");
+    test("es", "ClearSpeak", &lim("lím sup"), "el límite superior cuando n tiende a infinito, de a sub n")?;
+    test("es", "ClearSpeak", &lim("lím ínf"), "el límite inferior cuando n tiende a infinito, de a sub n")?;
+    test("es", "SimpleSpeak", &lim("lím&#x2009;sup"), "el límite superior cuando n tiende a infinito, de a sub n")?;
+    test("es", "ClearSpeak", &op("mín"), "el mínimo de f de x, cuando x pertenece a mayúscula a")?;
+    test("es", "SimpleSpeak", &op("máx"), "el máximo de f de x, cuando x pertenece a mayúscula a")?;
+    test("es", "ClearSpeak", &op("ínf"), "el ínfimo de f de x, cuando x pertenece a mayúscula a")?;
+    return Ok(());
+}
+
+#[test]
 fn limit() -> Result<()> {
     let expr = "<math>
             <munder>
@@ -191,23 +231,22 @@ fn tensor_mmultiscripts() -> Result<()> {
             <mi>R</mi> <mi>i</mi><none/> <none/><mi>j</mi> <mi>k</mi><none/> <mi>l</mi><none/> 
         </mmultiscripts></math>";
     test_prefs("es", "SimpleSpeak", vec![("Verbosity", "Verbose")], expr,
-            "mayúscula r con 4 índices, subíndice i superíndice j subíndice k subíndice l")?;
+            "mayúscula r con 4 índices, subíndice i y superíndice vacío subíndice vacío y superíndice j subíndice k y superíndice vacío subíndice l y superíndice vacío")?;
     test_prefs("es", "SimpleSpeak", vec![("Verbosity", "Medium")], expr,
-            "mayúscula r con 4 índices, sub i superíndice j sub k sub l")?;
+            "mayúscula r con 4 índices, sub i y superíndice vacío sub vacío y superíndice j sub k y superíndice vacío sub l y superíndice vacío")?;
             return Ok(());
 
 }
 
-// REVISAR (inglés: none): «mayúscula r con 4 preíndices, presubíndice mayúscula i, presuperíndice mayúscula j y preíndices alternados mayúscula k none mayúscula l none fin de preíndices y con 5 índices, subíndice i superíndice j subíndice k subíndice l e índices alternados m none fin de índices»
+// Expected speech announces each none as «vacío» under the new mmultiscripts rule.
 #[test]
-#[ignore = "lectura en español pendiente de revisión"]
 fn huge_num_mmultiscripts() -> Result<()> {
     let expr = "<math><mmultiscripts>
             <mi>R</mi> <mi>i</mi><none/> <none/><mi>j</mi> <mi>k</mi><none/> <mi>l</mi><none/> <mi>m</mi><none/>
             <mprescripts/> <mi>I</mi><none/> <none/><mi>J</mi> <mi>K</mi><none/> <mi>L</mi><none/>
         </mmultiscripts></math>";
     test_prefs("es", "SimpleSpeak", vec![("Verbosity", "Verbose")], expr,
-            "mayúscula r con 4 preíndices, presubíndice mayúscula i, presuperíndice mayúscula j y preíndices alternados mayúscula k none mayúscula l none fin de preíndices y con 5 índices, subíndice i superíndice j subíndice k subíndice l e índices alternados m none fin de índices")?;
+            "mayúscula r con 4 preíndices, presubíndice mayúscula i y presuperíndice vacío, presubíndice vacío y presuperíndice mayúscula j, presubíndice mayúscula k y presuperíndice vacío, presubíndice mayúscula l y presuperíndice vacío y con 5 índices, subíndice i y superíndice vacío subíndice vacío y superíndice j subíndice k y superíndice vacío subíndice l y superíndice vacío subíndice m y superíndice vacío")?;
             return Ok(());
 
 }
@@ -808,6 +847,37 @@ fn cmu_2024_additions() -> Result<()> {
     ];
     for (expr, speech) in cases {
         test("es", "SimpleSpeak", expr, speech)?;
+    }
+    return Ok(());
+}
+
+#[test]
+fn time_and_date() -> Result<()> {
+    // intent ":time" y ":date": la hora y la fecha en palabras, como las dice la voz del MathCAT Demo
+    let cases = [
+        ("<math><mtext intent=\":time\">9:00</mtext></math>", "las 9"),
+        ("<math><mtext intent=\":time\">9:05</mtext></math>", "las 9 y 5"),
+        ("<math><mtext intent=\":time\">9:15</mtext></math>", "las 9 y cuarto"),
+        ("<math><mtext intent=\":time\">9:30</mtext></math>", "las 9 y media"),
+        ("<math><mtext intent=\":time\">9:45</mtext></math>", "las 9 y 45"),
+        ("<math><mtext intent=\":time\">12:30</mtext></math>", "las 12 y media"),
+        ("<math><mtext intent=\":time\">13:30</mtext></math>", "las 13 y 30"),
+        ("<math><mtext intent=\":time\">0:00</mtext></math>", "las 12 de la noche"),
+        ("<math><mtext intent=\":time\">00:21</mtext></math>", "las 12 y 21 de la noche"),
+        ("<math><mtext intent=\":time\">1:30</mtext></math>", "la una y media"),
+        ("<math><mtext intent=\":time\">23:45:10</mtext></math>", "las 23 y 45 con 10 segundos"),
+        ("<math><mtext intent=\":time\">1:00:01</mtext></math>", "la una con 1 segundo"),
+        ("<math><mtext intent=\":time\">25:70</mtext></math>", "25:70"),
+        ("<math><mtext intent=\":date\">02/01/1981</mtext></math>", "2 de enero de 1981"),
+        ("<math><mtext intent=\":date\">1981-01-02</mtext></math>", "2 de enero de 1981"),
+        ("<math><mtext intent=\":date\">31/12/1999</mtext></math>", "31 de diciembre de 1999"),
+        ("<math><mn intent=\":date\">2002-03-15</mn></math>", "15 de marzo de 2002"),
+        ("<math><mtext intent=\":date\">13/13/2000</mtext></math>", "13/13/2000"),
+        ("<math><mtext intent=\":time\">23:45</mtext><mi intent=\"_minutos\">⁣</mi></math>", "las 23 y 45 minutos"),
+        ("<math><mtext intent=\":time:literal\">9:30</mtext></math>", "9:30"),
+    ];
+    for (expr, speech) in cases {
+        test("es", "ClearSpeak", expr, speech)?;
     }
     return Ok(());
 }
