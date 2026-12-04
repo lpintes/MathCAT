@@ -244,9 +244,10 @@ now `T:` and all 58 items have `approved:` texts.
     "nad". "nad" is never used (it belongs to binomial coefficients). The next
     package must explain the setting names in Slovak. "Per" ("za") belongs to
     rates of units; replace the x+y example by units once they are translated.
-  Open questions for the group:
-  1. "lomeno" everywhere (now), "zlomková čiara" everywhere with "hlavná
-     zlomková čiara" in compound fractions, or "lomeno" in simple fractions and
+  Open questions for the group (summary email sent 2026-12-04; replies refer to
+  these numbers and to the options A, B, C):
+  1. A: "lomeno" everywhere (now); B: "zlomková čiara" everywhere with "hlavná
+     zlomková čiara" in compound fractions; C: "lomeno" in simple fractions and
      "zlomková čiara"/"hlavná zlomková čiara" only in compound ones. Mária:
      "lomeno" is what schools say for a horizontal bar, "lomka" is the slash in
      linear notation (as we have it); "zlomková čiara" acceptable. Peter leans
