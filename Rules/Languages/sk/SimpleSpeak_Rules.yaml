@@ -91,8 +91,12 @@
   replace:
   # Slovak: the fraction nouns are feminine (jedna polovica, dve tretiny); 1-4 take the
   # nominative, the rest the genitive plural (päť tretín)
+  # Slovak (review round 2): numerator 1 is not spoken ("polovica"), except in a mixed
+  # number ("tri celé jedna polovica")
   - test:
-    - if: "*[1]=1"
+    - if: "*[1]=1 and not(preceding-sibling::*[1][self::m:mo][.='⁤'])"
+      then: [t: ""]
+    - else_if: "*[1]=1"
       then: [t: "jedna"]
     - else_if: "*[1]=2"
       then: [t: "dve"]

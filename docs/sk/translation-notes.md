@@ -227,6 +227,36 @@ now `T:` and all 58 items have `approved:` texts.
   `unicode-full.yaml` ⅟ "jedna lomeno" and ∕ "lomka"/"za"/"deleno".
   Not done: "over" in `general.yaml` `bigop-under` (large operators, later package).
   14 sk tests that passed only because sk said the English "over" now fail (159/441).
+- Fractions package, review round 2 (replies 2026-12-04 from Peter Vágner and
+  Mária Stankovičová). Applied (still `t:` until confirmed in the summary email):
+  - SimpleSpeak drops the numerator 1 before a fraction noun ("polovica",
+    "štvrtina"), not in a mixed number. ClearSpeak keeps "jedna polovica".
+    Rule `common-fraction` in `SimpleSpeak_Rules.yaml`.
+  - Mixed numbers: the invisible plus U+2064 (`unicode.yaml`) is "celá"/"celé"/
+    "celých" by the whole part (1, 2-4, other), "a" when not after a number:
+    "3 celé jedna polovica" (Mária, with a video by "matykár"); a large
+    denominator stays "3 celé 7 lomeno 83". The whole part 1 is a digit, so the
+    synthesizer may say "jeden celá".
+  - Unchanged on purpose: 2/3, 3/4; two-digit denominators without a source
+    (83, 58) keep "lomeno" (both reviewers accept it; Peter: "osemdesiattretín"
+    sounds like 80 over 3).
+  - Misunderstanding: both read the ClearSpeak setting name "Over" as the word
+    "nad". "nad" is never used (it belongs to binomial coefficients). The next
+    package must explain the setting names in Slovak. "Per" ("za") belongs to
+    rates of units; replace the x+y example by units once they are translated.
+  Open questions for the group:
+  1. "lomeno" everywhere (now), "zlomková čiara" everywhere with "hlavná
+     zlomková čiara" in compound fractions, or "lomeno" in simple fractions and
+     "zlomková čiara"/"hlavná zlomková čiara" only in compound ones. Mária:
+     "lomeno" is what schools say for a horizontal bar, "lomka" is the slash in
+     linear notation (as we have it); "zlomková čiara" acceptable. Peter leans
+     back to "lomeno"; for "zlomková čiara": consistency with braille and Lambda.
+  2. Compound fraction start: now "zlomok, zlomok, ..." in SimpleSpeak. Mária:
+     "zložený zlomok s čitateľom ... a menovateľom ...". Peter: navigation may be
+     enough. Proposal: an outer fraction with a fraction in its numerator or
+     denominator starts with "zložený zlomok" (as Lambda).
+  3. Denominator 1 (now "5 celkov"): Mária "päť jednín", Peter would ask a
+     mathematician ("jednina" from school, or "celok"); third option "5 lomeno 1".
 - Script letters "písané", "koncová sigma", "polovica", number set names and the
   remaining symbol names: approved as drafted.
 - ± (voc-012): "plus alebo mínus" (reviewer proposal), because "a plus mínus b"

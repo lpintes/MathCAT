@@ -317,7 +317,17 @@
         then: [t: "od"]
  - "⁢": [t: ""]                                   # 0x2062
  - "⁣": [t: ""]                                   # 0x2063
- - "⁤": [t: "a"]                                  # 0x2064
+ - "⁤":                                           # 0x2064
+    # Slovak (review round 2): mixed numbers are read "tri celé jedna polovica";
+    # "celé" agrees with the whole part (jedna celá, tri celé, päť celých)
+    - test:
+      - if: "preceding-sibling::*[1][self::m:mn][.='1']"
+        then: [t: "celá"]
+      - else_if: "preceding-sibling::*[1][self::m:mn][. >= 2 and . <= 4]"
+        then: [t: "celé"]
+      - else_if: "preceding-sibling::*[1][self::m:mn]"
+        then: [t: "celých"]
+      - else: [t: "a"]
  - "ℂℕℚℝℤ":     # here we rely on this running through the table again to speak "cap xxx"
     - T: "dvojito prečiarknuté"
     - spell: "translate('.', 'ℂℕℚℝℤ', 'CNQRZ')"
