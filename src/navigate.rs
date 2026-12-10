@@ -1242,7 +1242,30 @@ mod tests {
         })?;
         return Ok( () );
     }
-    
+
+    /// In Simple mode, zooming into a row of a table goes to what is in the first cell, as in Enhanced mode: a cell (mtd)
+    /// isn't a level of its own, and stopping on it said its column twice ("column 1; column 1; a sub 1").
+    #[test]
+    fn zoom_in_table_row_simple() -> Result<()> {
+        let mathml_str = "<math id='m'><mrow id='r'><mo>[</mo><mtable id='t'>\
+                <mtr id='r1'><mtd id='c11'><msub id='a1'><mi id='a'>a</mi><mn id='a-sub'>1</mn></msub></mtd>\
+                    <mtd id='c12'><msub id='b1'><mi>b</mi><mn>1</mn></msub></mtd></mtr>\
+                <mtr id='r2'><mtd id='c21'><msub id='c1'><mi>c</mi><mn>1</mn></msub></mtd>\
+                    <mtd id='c22'><msub id='d1'><mi>d</mi><mn>1</mn></msub></mtd></mtr>\
+            </mtable><mo>]</mo></mrow></math>";
+        init_default_prefs(mathml_str, "Simple")?;
+        set_navigation_node("r1", 0)?;
+        let speech = MATHML_INSTANCE.with(|package_instance| {
+            return test_command("ZoomIn", get_element(&package_instance.borrow()), "a1");
+        })?;
+        assert_eq!(speech.matches("column 1").count(), 1, "the column is said once, got: {speech}");
+        let speech = MATHML_INSTANCE.with(|package_instance| {
+            return test_command("ZoomOut", get_element(&package_instance.borrow()), "r1");
+        })?;
+        assert!(speech.contains("row 1"), "zooming out goes back to the row, got: {speech}");
+        return Ok( () );
+    }
+
     #[test]
     fn zoom_in_parens() -> Result<()> {
         // (a+b)(c+d) + 1
@@ -3010,6 +3033,16 @@ mod tests {
         assert!(line_speech.starts_with("read current entry; row 3"), "the line is row 3, got: {line_speech}");
         assert_eq!("read current entry; row 1, no carry in the ones column",
                    elem_math_speech(ELEM_ADD_CARRIES, "Enhanced", "c2", 0, "ReadCellCurrent", "c2")?);
+        return Ok(());
+    }
+
+    /// A blank cell written as an mtext (not a none) says its column once: the speech for a blank includes its column,
+    /// so reading the current entry must not add the column again.
+    #[test]
+    fn elem_math_read_mtext_blank_cell() -> Result<()> {
+        let mathml_str = "<math id='m'><mstack id='s'><mn id='a'>123</mn>                <msrow id='r'><mo id='op'>+</mo><mn id='b1'>4</mn><mtext id='bl'>&#xA0;</mtext><mn id='b2'>6</mn></msrow>                <msline id='l'/><mn id='c'>523</mn></mstack></math>";
+        let speech = elem_math_speech(mathml_str, "Enhanced", "bl", 0, "ReadCellCurrent", "bl")?;
+        assert_eq!(1, speech.matches("column").count(), "the column should be said once, got: {speech}");
         return Ok(());
     }
 
