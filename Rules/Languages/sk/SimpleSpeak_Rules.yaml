@@ -157,7 +157,11 @@
   - "not(ancestor::*[name() != 'mrow'][1]/self::m:fraction)" # FIX: can't test for mrow -- what should be used???
   replace:
   - x: "*[1]"
-  - t: "lomeno"      # phrase(the fraction 3 'over' 4)
+  # Slovak: "zlomková čiara" inside a compound fraction (see the default rule)
+  - test:
+      if: "ancestor::m:fraction"
+      then: [t: "zlomková čiara"]      # phrase(the fraction 3 'over' 4)
+      else: [t: "lomeno"]      # phrase(the fraction 3 'over' 4)
   - x: "*[2]"
   - pause: short
 
@@ -165,15 +169,27 @@
   tag: fraction
   match: "."
   replace:
+  # Slovak: a compound fraction (a fraction in its numerator or denominator) starts with
+  # "zložený zlomok"; its bar is "hlavná zlomková čiara", the bars of the fractions inside
+  # it "zlomková čiara"; a fraction without a nested fraction keeps "lomeno"
   - test:
       if: "$Impairment = 'Blindness'"
-      then: [t: "zlomok"]      # phrase(the 'fraction' 3 over 4)
+      then:
+      - test:
+          if: "descendant::m:fraction"
+          then: [t: "zložený zlomok"]      # phrase(the 'compound fraction' 3 over 4)
+          else: [t: "zlomok"]      # phrase(the 'fraction' 3 over 4)
   - pause: short
   - x: "*[1]"
   - test:
       if: "not(IsNode(*[1],'leaf'))"
       then: [pause: short]
-  - t: "lomeno"      # phrase(the fraction 3 'over' 4)
+  - test:
+    - if: "ancestor::m:fraction"
+      then: [t: "zlomková čiara"]      # phrase(the fraction 3 'over' 4)
+    - else_if: "descendant::m:fraction"
+      then: [t: "hlavná zlomková čiara"]      # phrase(the fraction 3 'over' 4)
+    - else: [t: "lomeno"]      # phrase(the fraction 3 'over' 4)
   - test:
       if: "not(IsNode(*[2],'leaf'))"
       then: [pause: short]

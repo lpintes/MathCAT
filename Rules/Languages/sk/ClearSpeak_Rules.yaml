@@ -183,7 +183,14 @@
       # Slovak: no article ("the")
       then: [t: "zlomok"]      # phrase(the 'fraction' with 3 over 4)
   - x: "*[1]"
-  - t: "lomeno"      # phrase(the fraction 3 'over' 4)
+  # Slovak: "lomeno" only for a fraction without a nested fraction; the bar of a compound
+  # fraction is "hlavná zlomková čiara", the bars of the fractions inside it "zlomková čiara"
+  - test:
+    - if: "ancestor::m:fraction"
+      then: [t: "zlomková čiara"]      # phrase(the fraction 3 'over' 4)
+    - else_if: "descendant::m:fraction"
+      then: [t: "hlavná zlomková čiara"]      # phrase(the fraction 3 'over' 4)
+    - else: [t: "lomeno"]      # phrase(the fraction 3 'over' 4)
   - x: "*[2]"
   - test:
       # very ugly!!! -- replicate nested ordinal fraction as they are an exception
@@ -212,7 +219,11 @@
   - ")"
   replace:
   - x: "*[1]"
-  - t: "lomeno"      # phrase(the fraction 3 'over' 4)
+  # Slovak: bar words as in fraction-over-simple
+  - test:
+      if: "ancestor::m:fraction"
+      then: [t: "zlomková čiara"]      # phrase(the fraction 3 'over' 4)
+      else: [t: "lomeno"]      # phrase(the fraction 3 'over' 4)
   - x: "*[2]"
   - test:
       if: "$ClearSpeak_Fractions='EndFrac' or $ClearSpeak_Fractions='OverEndFrac'"

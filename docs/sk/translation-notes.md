@@ -259,7 +259,8 @@ now `T:` and all 58 items have `approved:` texts.
   3. Denominator 1 (now "5 celkov"): Mária "päť jednín", Peter would ask a
      mathematician ("jednina" from school, or "celok"); third option "5 lomeno 1".
   Answers to the open questions (2026-12-10, Peter Vágner; Michal agrees with
-  Peter on all three). Not applied to the rules yet:
+  Peter on all three). Answers 1 and 2 applied 2026-12-10 (still `t:`), see
+  "Compound fractions" below:
   1. Option C: "lomeno" in simple fractions, "zlomková čiara" and "hlavná
      zlomková čiara" in compound fractions.
   2. Agreed: in SimpleSpeak a compound fraction starts with "zložený zlomok"
@@ -274,6 +275,22 @@ now `T:` and all 58 items have `approved:` texts.
      lomeno jedna" appear in no source. Recommendation for the group: "päť
      jednín" (stays `t:` until approved). If chosen, the singular 1/1 "jedna
      jednina" has no source, but follows the same pattern.
+  Compound fractions (2026-12-10, our reading of option C; state it in the
+  summary email). A compound fraction is one with a fraction anywhere in its
+  numerator or denominator (XPath `descendant::m:fraction`).
+  - Bar word, both styles: a fraction inside another fraction says "zlomková
+    čiara"; the outermost compound fraction "hlavná zlomková čiara"; every
+    other fraction keeps "lomeno". Rules: SimpleSpeak `simple` and `default`,
+    ClearSpeak `fraction-over-simple` and `fraction-over-text`.
+  - SimpleSpeak `default`: a compound fraction (also a middle one in three
+    levels) starts with "zložený zlomok" instead of "zlomok"; the end stays
+    "koniec zlomku" (as Lambda). ClearSpeak unchanged (its compound fractions
+    use "zlomok s čitateľom ... a menovateľom ...", no bar word).
+  - Example, SimpleSpeak (a/b)/(c/d): "zložený zlomok, zlomok, a zlomková čiara
+    b, koniec zlomku; hlavná zlomková čiara, zlomok, c zlomková čiara d, koniec
+    zlomku; koniec zlomku".
+  - Not changed: literal mfrac in `SharedRules/default.yaml` and `overview.yaml`
+    keep "lomeno".
 - Script letters "písané", "koncová sigma", "polovica", number set names and the
   remaining symbol names: approved as drafted.
 - ± (voc-012): "plus alebo mínus" (reviewer proposal), because "a plus mínus b"
