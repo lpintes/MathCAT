@@ -439,6 +439,12 @@ report the same grammar errors in every package.
   block, the navigation words in `definitions.yaml`, texts in `calculus.yaml`.
   Pitfall: the Edit tool silently drops Private Use Area characters (the
   MathJax arrows U+E4xx); check such lines byte by byte against `en`.
+- Fourth upstream merge (2026-12-10, up to b4f7f966, merge cf728e68): 9
+  commits, no conflicts. Only `en` rule change: `repeating-decimal-dots-over-mn`
+  in `elem-math.yaml` (parenthesized match, `DotCount` for a single `mo` dot),
+  ported by hand. New `en` tests `repeating_decimal_one_dot` and
+  `not_repeating_decimal_dots` copied into `sk/elem_math.rs` (English goldens).
+  sk tests 191 pass / 471 fail of 662; nothing that passed before fails.
 
 ## Findings and dead ends
 
