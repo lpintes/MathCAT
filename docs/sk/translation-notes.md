@@ -258,6 +258,10 @@ now `T:` and all 58 items have `approved:` texts.
      denominator starts with "zložený zlomok" (as Lambda).
   3. Denominator 1 (now "5 celkov"): Mária "päť jednín", Peter would ask a
      mathematician ("jednina" from school, or "celok"); third option "5 lomeno 1".
+     Checked 2026-12-10: "celkov" is used only with `ClearSpeak_Fractions:
+     Ordinal` (item frac-009); by default 5/1 is "5 lomeno 1" in both styles.
+     With Ordinal, 1/1 is "jedna celok" (wrong gender); "jedna jednina" would
+     fix it, otherwise it needs "jeden celok".
   Answers to the open questions (2026-12-10, Peter Vágner; Michal agrees with
   Peter on all three). Answers 1 and 2 applied 2026-12-10 (still `t:`), see
   "Compound fractions" below:
