@@ -106,6 +106,31 @@ no source at all are marked as unsourced suggestions.
   - What it covers: reading fractions in words, and the "lomeno" form.
   - Trust: medium-low (personal educational site by a teacher). Useful
     because it discusses both reading styles.
+- ZŠ P. Horova (Michalovce), "Zlomok - pojem", an online school quiz (Hot
+  Potatoes).
+  URL: https://www.zsphorova.sk/modernaskola/ukazky/matematika/tema001/kviz/hotpot001.htm
+  - What it covers: the question "Číslo 5 zapísané v tvare zlomku je" with
+    the options "jedna pätina / päť pätín / päť jednín", where "päť jednín"
+    is marked correct (the quiz also marks "jedna pätina" correct, which looks
+    like a bug). "šesť jednín" also appears, as a wrong option in another
+    question.
+  - Trust: medium-low (school material, one quiz). It is the only Slovak
+    source found that shows the reading of n/1.
+- Ondrus, P., an article in Slovenská reč 33 (1968), no. 2, section "Zlomková
+  čiara", about pp. 102-103.
+  URL: https://www.juls.savba.sk/ediela/sr/1968/2/sr1968-2-lq.pdf
+  - What it covers: the general pattern "jedna lomené dvoma, jedna lomené
+    troma", with the instrumental case. Footnote 26: the fraction bar is read
+    "lomeno"; the author recommends "lomené". He also notes that school
+    textbooks give no guidance on how to read a fraction.
+  - Trust: medium-high for language (a linguistics journal), but old. No
+    example with denominator 1.
+- Czech, secondary: Brožová, bachelor thesis, JU České Budějovice, 2012.
+  URL: https://dspace.jcu.cz/bitstreams/9d1d31af-c53c-4643-ae1c-134cc2575fb6/download
+  - What it covers: printed p. 11, "5/1 Přečteme jako „pět jednin" nebo „pět
+    lomeno jednou."" and "Když je ve jmenovateli jednička, značí nám to
+    celek"; p. 14, the answer key gives "pět jednin, pět lomeno jednou".
+  - Trust: medium for Czech. Only an analogy for Slovak.
 - Slovak Wikipedia, articles "Mocnina", "Zlomok (matematika)" and "Limita".
   URLs: https://sk.wikipedia.org/wiki/Mocnina ,
   https://sk.wikipedia.org/wiki/Zlomok_(matematika) ,
@@ -230,6 +255,11 @@ marks an entry that no source states.
   matematika)
 - Fraction with a large denominator, for example 3/58: "tri lomeno
   päťdesiatosem", or "tri osem a päťdesiatiny" (Pohodová matematika)
+- Denominator 1, for example 5/1: "päť jednín" (ZŠ P. Horova quiz). Czech:
+  "pět jednin" or "pět lomeno jednou" (Brožová 2012, Czech). Not found in any
+  source: "päť celkov", "päť lomeno jedna", or the singular "jedna jednina".
+  Slovak "lomené/lomeno" with the instrumental case ("lomené jednou") follows
+  only from the general pattern in Ondrus 1968.
 - Vulgar fraction characters: ½ polovica, ⅓ tretina, ⅔ dve tretiny, ¼
   štvrtina, ¾ tri štvrtiny, ⅕ pätina, ⅚ päť šestín, ⅛ osmina, ⅜ tri osminy
   (NVDA sk symbols.dic). Note that NVDA says "polovica" while Pohodová

@@ -258,6 +258,22 @@ now `T:` and all 58 items have `approved:` texts.
      denominator starts with "zložený zlomok" (as Lambda).
   3. Denominator 1 (now "5 celkov"): Mária "päť jednín", Peter would ask a
      mathematician ("jednina" from school, or "celok"); third option "5 lomeno 1".
+  Answers to the open questions (2026-12-10, Peter Vágner; Michal agrees with
+  Peter on all three). Not applied to the rules yet:
+  1. Option C: "lomeno" in simple fractions, "zlomková čiara" and "hlavná
+     zlomková čiara" in compound fractions.
+  2. Agreed: in SimpleSpeak a compound fraction starts with "zložený zlomok"
+     (SimpleSpeak is meant to sound natural). Not clear whether this covers
+     Mária's longer "zložený zlomok s čitateľom ... a menovateľom ..." (a
+     ClearSpeak-like frame) or only the short start. Recommendation: the short
+     start in SimpleSpeak; state that explicitly in the next email.
+  3. Still open. Both would ask mathematicians at schools. Our own web search
+     (2026-12-10, details in `terminology-sources.md`, "Denominator 1"):
+     "päť jednín" is attested in one Slovak school quiz (ZŠ P. Horova); Czech
+     school use has "pět jednin" or "pět lomeno jednou". "päť celkov" and "päť
+     lomeno jedna" appear in no source. Recommendation for the group: "päť
+     jednín" (stays `t:` until approved). If chosen, the singular 1/1 "jedna
+     jednina" has no source, but follows the same pattern.
 - Script letters "písané", "koncová sigma", "polovica", number set names and the
   remaining symbol names: approved as drafted.
 - ± (voc-012): "plus alebo mínus" (reviewer proposal), because "a plus mínus b"
