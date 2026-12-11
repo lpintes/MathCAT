@@ -279,6 +279,16 @@ now `T:` and all 58 items have `approved:` texts.
      lomeno jedna" appear in no source. Recommendation for the group: "päť
      jednín" (stays `t:` until approved). If chosen, the singular 1/1 "jedna
      jednina" has no source, but follows the same pattern.
+     Decided 2026-12-11: "jednina". Majka K. (a teacher): pupils learn 5/1 as
+     "5 jednín", which equals 5; certainly not "celkov"; "5 lomeno 1" also
+     acceptable. Peter: read it like thirds, so "päť jednín", and 1/1 in
+     SimpleSpeak just "jednina" (he personally would prefer "päť lomeno
+     jedna"). Applied: "jednina"/"jedniny"/"jednín" replace "celok"/"celky"/
+     "celkov" in the Fraction* dictionaries and the NumbersOrdinal*Ones lists
+     of `definitions.yaml`; the default `common-fraction` match in both styles
+     now takes denominator 1 too (en: 2-10), so 5/1 is "5 jednín" also with
+     `ClearSpeak_Fractions: Auto`; 3/1 "3 jedniny", ClearSpeak 1/1 "jedna
+     jednina", SimpleSpeak 1/1 "jednina". "Over" still gives "5 lomeno 1".
   Compound fractions (2026-12-10, our reading of option C; state it in the
   summary email). A compound fraction is one with a fraction anywhere in its
   numerator or denominator (XPath `descendant::m:fraction`).

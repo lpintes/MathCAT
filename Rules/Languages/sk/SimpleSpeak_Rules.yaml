@@ -87,7 +87,9 @@
   tag: fraction
   match:
   - "*[1][self::m:mn][not(contains(., '.')) and text()<20]   and"
-  - "*[2][self::m:mn][not(contains(., '.')) and 2<= text() and text()<=10]"
+  # Slovak (review round 2, question 3): denominator 1 is read like the others ("päť jednín",
+  # 1/1 "jednina")
+  - "*[2][self::m:mn][not(contains(., '.')) and 1<= text() and text()<=10]"
   replace:
   # Slovak: the fraction nouns are feminine (jedna polovica, dve tretiny); 1-4 take the
   # nominative, the rest the genitive plural (päť tretín)

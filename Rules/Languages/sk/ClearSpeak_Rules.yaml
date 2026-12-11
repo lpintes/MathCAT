@@ -152,7 +152,8 @@
   match:
   - "($ClearSpeak_Fractions='Auto' or $ClearSpeak_Fractions='Ordinal' or $ClearSpeak_Fractions='EndFrac') and"
   - "*[1][self::m:mn][not(contains(., $DecimalSeparators)) and ($ClearSpeak_Fractions='Ordinal' or text()<20)]   and"
-  - "*[2][self::m:mn][not(contains(., $DecimalSeparators)) and ($ClearSpeak_Fractions='Ordinal' or (2<= text() and text()<=10))] and"
+  # Slovak (review round 2, question 3): denominator 1 is read like the others ("päť jednín")
+  - "*[2][self::m:mn][not(contains(., $DecimalSeparators)) and ($ClearSpeak_Fractions='Ordinal' or (1<= text() and text()<=10))] and"
   # Slovak: only denominators with a known fraction noun (definitions.yaml)
   - "DefinitionValue(*[2], 'Speech', 'FractionSingular') != ''"
   replace:
