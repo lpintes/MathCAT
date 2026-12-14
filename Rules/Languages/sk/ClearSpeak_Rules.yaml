@@ -33,27 +33,48 @@
   match: "."
   replace:
   - test:
-      if: "$Verbosity!='Terse'"
-      then: [ot: "the"]      # phrase('the' square root of 25)
-  - test:
       if: "$ClearSpeak_Roots = 'PosNegSqRoot' or $ClearSpeak_Roots = 'PosNegSqRootEnd'"
       then:
       - bookmark: "*[1]/@id"
       - test:
           if: "parent::*[self::m:minus and count(*)=1]"
-          then: [t: "negative"]      # phrase(minus 4 is a 'negative' number)
-          else: [t: "positive"]      # phrase(10 is a 'positive' number)
-  - t: "square root"      # phrase(8 is the 'square root' of 64)
+          then: [t: "záporná"]      # phrase(minus 4 is a 'negative' number)
+          else: [t: "kladná"]      # phrase(10 is a 'positive' number)
+  - t: "druhá odmocnina"      # phrase(8 is the 'square root' of 64)
   - test:
       if: "$Verbosity!='Terse'"
-      then: [t: "of"]      # phrase(the square root 'of' 5)
+      then:
+      # Slovak: "zo" instead of "z" when the radicand starts with a spoken word that
+      # begins with s, z, š or ž ("zo 7", "zo 4", "zo 17", "zo 100", "zo sigma") and "z"
+      # otherwise ("z x", "z 25"). Only the first leaf is checked, and only when nothing
+      # is spoken before it (no fraction, minus or fence around it); otherwise "z".
+      - with:
+          variables: [ZoLeaf: "*[1]/descendant-or-self::*[not(*)][1]"]
+          replace:
+          - test:
+              if:
+              - "count($ZoLeaf/ancestor::*[not(self::m:mrow or self::m:power or self::m:msup or self::m:msub or"
+              - "      self::m:msubsup or self::m:indexed-by or self::m:power-indexed-by)]) ="
+              - "count(ancestor-or-self::*[not(self::m:mrow or self::m:power or self::m:msup or self::m:msub or"
+              - "      self::m:msubsup or self::m:indexed-by or self::m:power-indexed-by)]) and"
+              - "( $ZoLeaf[self::m:mi and string-length(.)>0 and contains('szšžσςζ', substring(., 1, 1))] or"
+              - "  $ZoLeaf[self::m:mn and"
+              - "      (starts-with(., '4') or starts-with(., '6') or starts-with(., '7') or"
+              - "       (starts-with(., '1') and"
+              - "        (string-length(substring-before(concat(translate(., ' . ', ''), ','), ',')) = 3 or"
+              - "         string-length(substring-before(concat(translate(., ' . ', ''), ','), ',')) = 6 or"
+              - "         ((string-length(substring-before(concat(translate(., ' . ', ''), ','), ',')) = 2 or"
+              - "           string-length(substring-before(concat(translate(., ' . ', ''), ','), ',')) = 5) and"
+              - "          contains('467', substring(., 2, 1))))))] )"
+              then: [t: "zo"]      # phrase(the square root 'of' 7)
+              else: [t: "z"]      # phrase(the square root 'of' 5)
       else: [pause: short]
   - x: "*[1]"
   - test:
     - if: "$ClearSpeak_Roots = 'RootEnd' or $ClearSpeak_Roots = 'PosNegSqRootEnd'"
       then:
       - pause: short
-      - t: "end root"      # phrase(the square root of x 'end root')
+      - t: "koniec odmocniny"      # phrase(the square root of x 'end root')
       - pause: medium
     - else_if: "IsNode(*[1], 'simple')"
       then: [pause: short]
@@ -64,9 +85,6 @@
   match: "."
   replace:
   - test:
-      if: "$Verbosity!='Terse'"
-      then: [ot: "the"]      # phrase(6 is 'the' square root of 36)
-  - test:
       if: "$ClearSpeak_Roots = 'PosNegSqRoot' or $ClearSpeak_Roots = 'PosNegSqRootEnd'"
       then:
       - test:
@@ -74,33 +92,58 @@
           then: [bookmark: "parent/@id"]
       - test:
           if: "parent::m:minus"
-          then: [t: "negative"]      # phrase(minus 6 is a 'negative' number)
-          else: [t: "positive"]      # phrase(10 is a 'positive' number)
+          then: [t: "záporná"]      # phrase(minus 6 is a 'negative' number)
+          else: [t: "kladná"]      # phrase(10 is a 'positive' number)
   - test:
-      if: "*[2][self::m:mn and not(contains(., '.'))]"
+      if: "*[2][self::m:mn and not(contains(., '.') or contains(., ','))]"
       then_test:
       - if: "*[2][.='2']"
-        then: [t: "square root"]      # phrase(5 is the 'square root' of 25)
+        then: [t: "druhá odmocnina"]      # phrase(5 is the 'square root' of 25)
       - else_if: "*[2][.='3']"
-        then: [t: "cube root"]      # phrase(5 is the 'cube root' of 625)
-      - else: [x: "ToOrdinal(*[2])", t: "root"]      # phrase(the square 'root' of 25)
+        then: [t: "tretia odmocnina"]      # phrase(5 is the 'cube root' of 625)
+      - else: [x: "ToOrdinal(*[2])", t: "odmocnina"]      # phrase(the square 'root' of 25)
       else:
       - test:
           if: "*[2][self::m:mi][string-length(.)=1]"
           then:
           - x: "*[2]"
-          - pronounce: [text: "-th", ipa: "θ", sapi5: "th", eloquence: "T"]
-          else: [x: "*[2]"]
-      - t: "root"      # phrase(the square 'root' of 36)
+          - pronounce: [text: "-tá", ipa: "taː", sapi5: "tá", eloquence: "tá"]
+          - t: "odmocnina"      # phrase(the n-th 'root' of 36)
+          else:
+          # Slovak: other indices are named, "odmocnina s odmocniteľom x plus 1, z ..."
+          - t: "odmocnina s odmocniteľom"      # phrase(the 'root with index' x plus 1 of 36)
+          - x: "*[2]"
+          - pause: short
   - test:
       if: "$Verbosity!='Terse'"
-      then: [t: "of"]      # phrase(the square root 'of' 36)
+      then:
+      # "zo" or "z": see the square-root rule above
+      - with:
+          variables: [ZoLeaf: "*[1]/descendant-or-self::*[not(*)][1]"]
+          replace:
+          - test:
+              if:
+              - "count($ZoLeaf/ancestor::*[not(self::m:mrow or self::m:power or self::m:msup or self::m:msub or"
+              - "      self::m:msubsup or self::m:indexed-by or self::m:power-indexed-by)]) ="
+              - "count(ancestor-or-self::*[not(self::m:mrow or self::m:power or self::m:msup or self::m:msub or"
+              - "      self::m:msubsup or self::m:indexed-by or self::m:power-indexed-by)]) and"
+              - "( $ZoLeaf[self::m:mi and string-length(.)>0 and contains('szšžσςζ', substring(., 1, 1))] or"
+              - "  $ZoLeaf[self::m:mn and"
+              - "      (starts-with(., '4') or starts-with(., '6') or starts-with(., '7') or"
+              - "       (starts-with(., '1') and"
+              - "        (string-length(substring-before(concat(translate(., ' . ', ''), ','), ',')) = 3 or"
+              - "         string-length(substring-before(concat(translate(., ' . ', ''), ','), ',')) = 6 or"
+              - "         ((string-length(substring-before(concat(translate(., ' . ', ''), ','), ',')) = 2 or"
+              - "           string-length(substring-before(concat(translate(., ' . ', ''), ','), ',')) = 5) and"
+              - "          contains('467', substring(., 2, 1))))))] )"
+              then: [t: "zo"]      # phrase(the square root 'of' 7)
+              else: [t: "z"]      # phrase(the square root 'of' 36)
   - x: "*[1]"
   - test:
       if: "$ClearSpeak_Roots = 'RootEnd' or $ClearSpeak_Roots = 'PosNegSqRootEnd'"
       then:
       - pause: short
-      - t: "end root"      # phrase(start the fifth root of x 'end root')
+      - t: "koniec odmocniny"      # phrase(start the fifth root of x 'end root')
       - pause: medium
       else_test:
         if: "IsNode(*[1], 'simple')"
@@ -121,8 +164,8 @@
       - bookmark: "@id"
       - test:
           if: "self::m:minus"
-          then: [t: "negative"]      # phrase(minus 5 is a 'negative' number)
-          else: [t: "positive"]      # phrase(7 is a 'positive' number)
+          then: [t: "mínus"]      # phrase(minus 5 is a 'negative' number)
+          else: [t: "plus"]      # phrase(7 is a 'positive' number)
   - x: "*[1]"
 
 # Calculus rules come first: the Leibniz derivative rules match fractions and must be tried before the fraction rules below.
@@ -306,28 +349,31 @@
   - "*[2][self::m:power or self::m:power or self::m:mrow[m:power]]"
   replace:
   - x: "*[1]"
-  - t: "raised to the exponent"      # phrase(5 'raised to the exponent' x plus 1)
+  - t: "umocnené na exponent"      # phrase(5 'raised to the exponent' x plus 1)
   - pause: short
   - x: "*[2]"
   - pause: short
-  - t: "end exponent"      # phrase(5 raised to the exponent x plus 1 'end exponent')
+  - t: "koniec exponentu"      # phrase(5 raised to the exponent x plus 1 'end exponent')
 
 - name: AfterPower-default
   tag: power
   match: "$ClearSpeak_Exponents = 'AfterPower'"
   replace:
   - x: "*[1]"
-  - t: "raised to the power"      # phrase(x is 'raised to the power' 4)
+  - t: "umocnené na"      # phrase(x is 'raised to the power' 4)
   - x: "*[2]"
   - pause: short
 
+# Slovak: the exponent is a feminine ordinal in the accusative ("x na druhú"). Slovak has
+# no "squared"; the Auto, Ordinal and OrdinalPower values all say "na druhú" (user,
+# 2026-12-14). Integer exponents not in PowerAccusative fall through to the default rule.
 - name: squared
   tag: power
   match: "*[2][self::m:mn][.='2'] and $ClearSpeak_Exponents = 'Auto'"
   replace:
   - x: "*[1]"
   - bookmark: "*[2]/@id"
-  - t: "squared"      # phrase(7 'squared' equals 49)
+  - t: "na druhú"      # phrase(7 'squared' equals 49)
 
 - name: cubed
   tag: power
@@ -335,47 +381,37 @@
   replace:
   - x: "*[1]"
   - bookmark: "*[2]/@id"
-  - t: "cubed"      # phrase(5 'cubed' equals 125)
+  - t: "na tretiu"      # phrase(5 'cubed' equals 125)
 
 - name: simple-integer
   tag: power
-  match: "*[2][self::m:mn][not(contains(., '.'))]"
+  match: "*[2][self::m:mn][DefinitionValue(., 'Speech', 'PowerAccusative') != '']"
   replace:
   - x: "*[1]"
-  - t: "to the"      # phrase(2 raised 'to the' power 7)
-  - test:
-      if: "*[2][.>0]"
-      then: [x: "ToOrdinal(*[2])"]
-      else: [x: "*[2]"]
-  - test:
-      if: "$ClearSpeak_Exponents != 'Ordinal'"
-      then: [t: "power"]      # phrase(2 raised to the 'power' 7)
+  - t: "na"      # phrase(2 raised 'to the' power 7)
+  - bookmark: "*[2]/@id"
+  - x: "DefinitionValue(*[2], 'Speech', 'PowerAccusative')"
 
 - name: simple-negative-integer
   tag: power
   match:
   - "*[2][self::m:minus and count(*)=1 and "
-  - "     *[1][self::m:mn][not(contains(., '.'))]"
+  - "     *[1][self::m:mn][DefinitionValue(., 'Speech', 'PowerAccusative') != '']"
   - "    ]"
   replace:
   - x: "*[1]"
-  - t: "to the"      # phrase(2 raised 'to the' power 7)
-  - x: "*[2]"
-  - test:
-      if: "$ClearSpeak_Exponents != 'Ordinal'"
-      then: [t: "power"]      # phrase(2 raised to the 'power' 7)
+  - t: "na mínus"      # phrase(2 raised 'to the' power minus 7)
+  - bookmark: "*[2]/*[1]/@id"
+  - x: "DefinitionValue(*[2]/*[1], 'Speech', 'PowerAccusative')"
 
 - name: simple-var
   tag: power
   match: "*[2][self::m:mi][string-length(.)=1]"
   replace:
   - x: "*[1]"
-  - t: "to the"      # phrase(3 raised 'to the' power 7)
+  - t: "na"      # phrase(3 raised 'to the' power 7)
   - x: "*[2]"
-  - pronounce: [text: "-th", ipa: "θ", sapi5: "th", eloquence: "T"]
-  - test:
-      if: "$ClearSpeak_Exponents != 'Ordinal'"
-      then: [t: "power"]      # phrase(2 raised to the 'power' 7)
+  - pronounce: [text: "-tú", ipa: "tuː", sapi5: "tú", eloquence: "tú"]
 
 # match nested exponent, where the nested exponent is has the power 2 or 3 (n below)
 #   [xxx]^n, - [xxx]^n, [xxx] var^n, -[xxx] var^n
@@ -400,9 +436,16 @@
   - "    ]"
   replace:
   - x: "*[1]"
-  - t: "raised to the"      # phrase(x 'raised to the' second power)
-  - x: "*[2]"
-  - t: "power"      # phrase(x raised to the second 'power')
+  # Slovak has no closing word like "power"; a compound exponent gets "koniec exponentu"
+  - test:
+      if: "IsNode(*[2], 'leaf')"
+      then: [t: "umocnené na", x: "*[2]"]      # phrase(x 'raised to the' 5.0)
+      else:
+      - t: "umocnené na exponent"      # phrase(x 'raised to the exponent' y plus 2)
+      - pause: short
+      - x: "*[2]"
+      - pause: short
+      - t: "koniec exponentu"      # phrase(x raised to the exponent y plus 2 'end exponent')
 
 - # - [xxx]^n
   name: nested-negative-squared-or-cubed
@@ -421,9 +464,16 @@
   - "     ]"
   replace:
   - x: "*[1]"
-  - t: "raised to the"      # phrase(x 'raised to the' second power)
-  - x: "*[2]"
-  - t: "power"      # phrase(x raised to the second 'power')
+  # Slovak has no closing word like "power"; a compound exponent gets "koniec exponentu"
+  - test:
+      if: "IsNode(*[2], 'leaf')"
+      then: [t: "umocnené na", x: "*[2]"]      # phrase(x 'raised to the' 5.0)
+      else:
+      - t: "umocnené na exponent"      # phrase(x 'raised to the exponent' y plus 2)
+      - pause: short
+      - x: "*[2]"
+      - pause: short
+      - t: "koniec exponentu"      # phrase(x raised to the exponent y plus 2 'end exponent')
 
 - # [xxx] var^n
   name: nested-var-squared-or-cubed
@@ -444,9 +494,16 @@
   - "      ]"
   replace:
   - x: "*[1]"
-  - t: "raised to the"      # phrase(x 'raised to the' second power)
-  - x: "*[2]"
-  - t: "power"      # phrase(x raised to the second 'power')
+  # Slovak has no closing word like "power"; a compound exponent gets "koniec exponentu"
+  - test:
+      if: "IsNode(*[2], 'leaf')"
+      then: [t: "umocnené na", x: "*[2]"]      # phrase(x 'raised to the' 5.0)
+      else:
+      - t: "umocnené na exponent"      # phrase(x 'raised to the exponent' y plus 2)
+      - pause: short
+      - x: "*[2]"
+      - pause: short
+      - t: "koniec exponentu"      # phrase(x raised to the exponent y plus 2 'end exponent')
 
 - # -[xxx] var^n
   name: nested-negative-var-squared-or-cubed
@@ -469,9 +526,16 @@
   - "      ]"
   replace:
   - x: "*[1]"
-  - t: "raised to the"      # phrase(x 'raised to the' second power)
-  - x: "*[2]"
-  - t: "power"      # phrase(x raised to the second 'power')
+  # Slovak has no closing word like "power"; a compound exponent gets "koniec exponentu"
+  - test:
+      if: "IsNode(*[2], 'leaf')"
+      then: [t: "umocnené na", x: "*[2]"]      # phrase(x 'raised to the' 5.0)
+      else:
+      - t: "umocnené na exponent"      # phrase(x 'raised to the exponent' y plus 2)
+      - pause: short
+      - x: "*[2]"
+      - pause: short
+      - t: "koniec exponentu"      # phrase(x raised to the exponent y plus 2 'end exponent')
 
 - name: default-exponent-power
   tag: power
@@ -479,20 +543,27 @@
   - "*[2][self::m:power or self::m:power or self::m:mrow[m:power]]"
   replace:
   - x: "*[1]"
-  - t: "raised to the exponent"      # phrase(x is 'raised to the exponent')
+  - t: "umocnené na exponent"      # phrase(x is 'raised to the exponent')
   - pause: short
   - x: "*[2]"
   - pause: short
-  - t: "end exponent"      # phrase(and now 'end exponent' has been reached)
+  - t: "koniec exponentu"      # phrase(and now 'end exponent' has been reached)
 
 - name: default
   tag: power
   match: "."
   replace:
   - x: "*[1]"
-  - t: "raised to the"      # phrase(x 'raised to the' second power)
-  - x: "*[2]"
-  - t: "power"      # phrase(x raised to the second 'power')
+  # Slovak has no closing word like "power"; a compound exponent gets "koniec exponentu"
+  - test:
+      if: "IsNode(*[2], 'leaf')"
+      then: [t: "umocnené na", x: "*[2]"]      # phrase(x 'raised to the' 5.0)
+      else:
+      - t: "umocnené na exponent"      # phrase(x 'raised to the exponent' y plus 2)
+      - pause: short
+      - x: "*[2]"
+      - pause: short
+      - t: "koniec exponentu"      # phrase(x raised to the exponent y plus 2 'end exponent')
 
 #
 # Some rules on mrows

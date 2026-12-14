@@ -244,7 +244,7 @@
      # NOTE: in site mentions "the pair x and y", due to being defined as function, needs the "of" keyword
     "ordered-pair": "function=usporiadaná dvojica: a", # Needs to be tested
     # Simple last arg: "x sub k". Complex: "… end sub" (terse/medium) / "end subscript" (verbose) via infix-intent.
-    "indexed-by": "infix= ; index; koniec indexu| koniec indexu| koniec indexu",
+    "indexed-by": "infix= ; index| index| dolný index; koniec indexu| koniec indexu| koniec dolného indexu",
 
     "highlight":"postfix=zvýraznené",
     "least-common-denominator":"function=najmenší spoločný menovateľ",
@@ -915,8 +915,8 @@
 # lists hold the feminine nominative adjective (druhá, tretia), as in "druhá mocnina".
 # The fractional lists cover 0-19 so that small denominators get nouns (tretina).
 # The common-fraction rules no longer use ToOrdinal for denominators; they take the
-# Fraction* dictionaries below. The accusative for powers (na druhú) is handled in the
-# powers topic.
+# Fraction* dictionaries below. The accusative for powers (na druhú) comes from the
+# PowerAccusative dictionary below.
 - NumbersOnes: [
         "nula", "jeden", "dva", "tri", "štyri", "päť", "šesť", "sedem", "osem", "deväť",
         "desať", "jedenásť", "dvanásť", "trinásť", "štrnásť", "pätnásť", "šestnásť",
@@ -987,6 +987,19 @@
     "50": "päťdesiatin", "60": "šesťdesiatin", "70": "sedemdesiatin",
     "80": "osemdesiatin", "90": "deväťdesiatin", "100": "stotín", "1000": "tisícin",
     "1000000": "milióntin"
+  }
+
+# Slovak: integer exponents are read as a feminine ordinal in the accusative
+# ("x na druhú", "3 na piatu", "3 na mínus druhú"). The power rules match only the
+# exponents listed here; others (compounds such as 21) are read "umocnené na 21".
+- PowerAccusative: {
+    "0": "nultú", "1": "prvú", "2": "druhú", "3": "tretiu", "4": "štvrtú", "5": "piatu",
+    "6": "šiestu", "7": "siedmu", "8": "ôsmu", "9": "deviatu", "10": "desiatu",
+    "11": "jedenástu", "12": "dvanástu", "13": "trinástu", "14": "štrnástu",
+    "15": "pätnástu", "16": "šestnástu", "17": "sedemnástu", "18": "osemnástu",
+    "19": "devätnástu", "20": "dvadsiatu", "30": "tridsiatu", "40": "štyridsiatu",
+    "50": "päťdesiatu", "60": "šesťdesiatu", "70": "sedemdesiatu", "80": "osemdesiatu",
+    "90": "deväťdesiatu", "100": "stú", "1000": "tisícu"
   }
 
 

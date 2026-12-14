@@ -1,0 +1,180 @@
+# Review items for the topic "powers, roots and scripts". Format: see src/bin/review_package.rs.
+# Build the package: cargo run --bin review-package -- docs/sk/review/powers-roots.yaml
+topic: Powers, roots and scripts
+known_issues:
+  - Powers of functions (sin² x, log³ x) are reviewed in the functions package.
+  - Before a fraction under a root the preposition is always "z", also where "zo" would be right ("z 7 tretín").
+  - Matrices, "evaluated at" and other words around the examples may still be English; they come in later packages.
+items:
+  # Powers with a whole-number exponent: "na" + ordinal in the accusative.
+  - id: pow-001
+    note: x squared. Slovak has no special word for "squared"; ClearSpeak and SimpleSpeak say "na druhú".
+    mathml: <math><msup><mi>x</mi><mn>2</mn></msup></math>
+  - id: pow-002
+    note: x cubed.
+    mathml: <math><msup><mi>x</mi><mn>3</mn></msup></math>
+  - id: pow-003
+    note: 3 to the fifth.
+    mathml: <math><msup><mn>3</mn><mn>5</mn></msup></math>
+  - id: pow-004
+    note: Exponent 0, "na nultú" (English says "to the 0").
+    mathml: <math><msup><mn>3</mn><mn>0</mn></msup></math>
+  - id: pow-005
+    note: Exponent 12.
+    mathml: <math><msup><mn>2</mn><mn>12</mn></msup></math>
+  - id: pow-006
+    note: Exponent 21. Compound ordinals are not built; the exponent is read as a number after "umocnené na".
+    mathml: <math><msup><mn>2</mn><mn>21</mn></msup></math>
+  - id: pow-007
+    note: Negative exponent, "na mínus druhú".
+    mathml: <math><msup><mn>3</mn><mrow><mo>-</mo><mn>2</mn></mrow></msup></math>
+  - id: pow-008
+    note: Letter exponent, "na x-tú" (sk.wikipedia "a na b-tú").
+    mathml: <math><msup><mn>4</mn><mi>x</mi></msup></math>
+  - id: pow-009
+    note: Exponent n.
+    mathml: <math><msup><mi>x</mi><mi>n</mi></msup></math>
+  - id: pow-010
+    note: Decimal exponent, read as a number after "umocnené na".
+    mathml: <math><msup><mn>3</mn><mn>5,5</mn></msup></math>
+  # Compound exponents: "umocnené na exponent, ..., koniec exponentu".
+  - id: pow-011
+    note: Sum in the exponent.
+    mathml: <math><msup><mn>3</mn><mrow><mi>y</mi><mo>+</mo><mn>2</mn></mrow></msup></math>
+  - id: pow-012
+    note: Fraction in the exponent. After "na exponent" the exponent is read in the nominative.
+    mathml: <math><msup><mi>x</mi><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></math>
+  - id: pow-013
+    note: Fraction with a sum in the exponent.
+    mathml: <math><msup><mi>t</mi><mfrac><mrow><mi>b</mi><mo>+</mo><mn>1</mn></mrow><mn>3</mn></mfrac></msup></math>
+  - id: pow-014
+    note: Power in the exponent.
+    mathml: <math><msup><mn>3</mn><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></math>
+  - id: pow-015
+    note: Negative coefficient and power in the exponent.
+    mathml: <math><msup><mn>3</mn><mrow><mo>-</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></math>
+  - id: pow-016
+    note: Power of a fraction in the exponent.
+    mathml: <math><msup><mi>y</mi><msup><mfrac><mn>4</mn><mn>5</mn></mfrac><mn>3</mn></msup></msup></math>
+  - id: pow-017
+    note: Exponent of the Gaussian function.
+    mathml: <math><msup><mi>e</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></math>
+  - id: pow-018
+    note: Power of a power.
+    mathml: <math><msup><mn>3</mn><msup><mn>3</mn><mn>10</mn></msup></msup></math>
+  - id: pow-019
+    note: Parenthesized sum squared in the exponent.
+    mathml: <math><msup><mn>3</mn><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup></msup></math>
+  - id: pow-020
+    note: Power with a letter exponent inside the exponent.
+    mathml: <math><msup><mi>t</mi><msup><mfrac><mn>4</mn><mn>5</mn></mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></msup></math>
+  - id: pow-021
+    note: A power inside an expression.
+    mathml: <math><mi>π</mi><mo>&#x2062;</mo><msup><mi>r</mi><mn>2</mn></msup></math>
+  - id: pow-022
+    note: Parenthesized base.
+    mathml: <math><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup></math>
+  # ClearSpeak preference "Exponents".
+  - id: pow-023
+    note: ClearSpeak_Exponents = Ordinal (same as Auto in Slovak).
+    styles: [ClearSpeak]
+    prefs:
+      ClearSpeak_Exponents: Ordinal
+    mathml: <math><msup><mn>3</mn><mn>5</mn></msup></math>
+  - id: pow-024
+    note: ClearSpeak_Exponents = OrdinalPower (same as Ordinal in Slovak).
+    styles: [ClearSpeak]
+    prefs:
+      ClearSpeak_Exponents: OrdinalPower
+    mathml: <math><msup><mn>3</mn><mn>5</mn></msup></math>
+  - id: pow-025
+    note: ClearSpeak_Exponents = AfterPower, "umocnené na" and the exponent as a number.
+    styles: [ClearSpeak]
+    prefs:
+      ClearSpeak_Exponents: AfterPower
+    mathml: <math><msup><mn>3</mn><mn>5</mn></msup></math>
+  - id: pow-026
+    note: ClearSpeak_Exponents = AfterPower with a compound exponent.
+    styles: [ClearSpeak]
+    prefs:
+      ClearSpeak_Exponents: AfterPower
+    mathml: <math><msup><mn>3</mn><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></math>
+  # Roots: "druhá odmocnina z/zo ...".
+  - id: root-001
+    note: Square root of x.
+    mathml: <math><msqrt><mi>x</mi></msqrt></math>
+  - id: root-002
+    note: '"zo" before a number spoken with s, z, š, ž (sedem).'
+    mathml: <math><msqrt><mn>7</mn></msqrt></math>
+  - id: root-003
+    note: '"z" before other numbers.'
+    mathml: <math><msqrt><mn>25</mn></msqrt></math>
+  - id: root-004
+    note: '"zo" before 144 (sto štyridsaťštyri).'
+    mathml: <math><msqrt><mn>144</mn></msqrt></math>
+  - id: root-005
+    note: Sum under the root.
+    mathml: <math><msqrt><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow></msqrt></math>
+  - id: root-006
+    note: Root with index 2 is a square root.
+    mathml: <math><mroot><mi>x</mi><mn>2</mn></mroot></math>
+  - id: root-007
+    note: Cube root.
+    mathml: <math><mroot><mi>x</mi><mn>3</mn></mroot></math>
+  - id: root-008
+    note: Ninth root.
+    mathml: <math><mroot><mi>x</mi><mn>9</mn></mroot></math>
+  - id: root-009
+    note: n-th root, "n-tá odmocnina".
+    mathml: <math><mroot><mi>x</mi><mi>n</mi></mroot></math>
+  - id: root-010
+    note: Root with a compound index is named with "odmocniteľ" (index of the root).
+    mathml: <math><mroot><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mroot></math>
+  - id: root-011
+    note: Root of a root.
+    mathml: <math><mroot><msqrt><mn>42</mn></msqrt><mn>3</mn></mroot></math>
+  - id: root-012
+    note: ClearSpeak_Roots = RootEnd, "koniec odmocniny".
+    styles: [ClearSpeak]
+    prefs:
+      ClearSpeak_Roots: RootEnd
+    mathml: <math><msqrt><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></msqrt><mo>+</mo><mn>1</mn></math>
+  - id: root-013
+    note: ClearSpeak_Roots = PosNegSqRoot, "kladná / záporná druhá odmocnina".
+    styles: [ClearSpeak]
+    prefs:
+      ClearSpeak_Roots: PosNegSqRoot
+    mathml: <math><mo>-</mo><msqrt><mi>x</mi></msqrt><mo>+</mo><msqrt><mi>y</mi></msqrt></math>
+  - id: root-014
+    note: A minus sign before a number is "mínus" (English says "negative").
+    mathml: <math><mo>-</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></math>
+  # Subscripts and superscripts.
+  - id: sub-001
+    note: Subscript, "x index 1".
+    mathml: <math><msub><mi>x</mi><mn>1</mn></msub></math>
+  - id: sub-002
+    note: Letter subscript.
+    mathml: <math><msub><mi>x</mi><mi>i</mi></msub></math>
+  - id: sub-003
+    note: Decimal subscript.
+    mathml: <math><msub><mi>x</mi><mn>1,2</mn></msub></math>
+  - id: sub-004
+    note: Subscript and power.
+    mathml: <math><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup></math>
+  - id: sub-005
+    note: Compound subscript.
+    mathml: <math><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></math>
+  - id: sub-006
+    note: Superscript in parentheses; MathCAT reads it as a power, as in English.
+    mathml: <math><msup><mi>x</mi><mrow><mo>(</mo><mi>k</mi><mo>)</mo></mrow></msup></math>
+  - id: sub-007
+    note: Subscript with Verbosity = Verbose, "dolný index".
+    prefs:
+      Verbosity: Verbose
+    mathml: <math><msub><mi>x</mi><mn>1</mn></msub></math>
+  - id: sub-008
+    note: Scripts on the left (pre-subscript and pre-superscript).
+    mathml: <math><mmultiscripts><mi>x</mi><mprescripts/><mi>a</mi><mi>b</mi></mmultiscripts></math>
+  - id: sub-009
+    note: Scripts on the left and on the right.
+    mathml: <math><mmultiscripts><mi>x</mi><mi>c</mi><mi>d</mi><mprescripts/><mi>a</mi><mi>b</mi></mmultiscripts></math>

@@ -121,36 +121,51 @@
   tag: msqrt
   match: "."
   replace:
+  - t: "odmocnina"      # phrase("the 'root' of x")
   - test:
       if: "$Verbosity!='Terse'"
-      then: [ot: "the"]    # phrase("'the' root of x")
-  - t: "root"
-  - test:
-      if: "$Verbosity!='Terse'"
-      then: [t: "of"]    # phrase("the root 'of' x")
+      then:
+      # "zo" or "z": see the square-root rule in ClearSpeak_Rules.yaml
+      - with:
+          variables: [ZoLeaf: "*[1]/descendant-or-self::*[not(*)][1]"]
+          replace:
+          - test:
+              if:
+              - "count($ZoLeaf/ancestor::*[not(self::m:mrow or self::m:power or self::m:msup or self::m:msub or"
+              - "      self::m:msubsup or self::m:indexed-by or self::m:power-indexed-by)]) ="
+              - "count(ancestor-or-self::*[not(self::m:mrow or self::m:power or self::m:msup or self::m:msub or"
+              - "      self::m:msubsup or self::m:indexed-by or self::m:power-indexed-by)]) and"
+              - "( $ZoLeaf[self::m:mi and string-length(.)>0 and contains('szšžσςζ', substring(., 1, 1))] or"
+              - "  $ZoLeaf[self::m:mn and"
+              - "      (starts-with(., '4') or starts-with(., '6') or starts-with(., '7') or"
+              - "       (starts-with(., '1') and"
+              - "        (string-length(substring-before(concat(translate(., ' . ', ''), ','), ',')) = 3 or"
+              - "         string-length(substring-before(concat(translate(., ' . ', ''), ','), ',')) = 6 or"
+              - "         ((string-length(substring-before(concat(translate(., ' . ', ''), ','), ',')) = 2 or"
+              - "           string-length(substring-before(concat(translate(., ' . ', ''), ','), ',')) = 5) and"
+              - "          contains('467', substring(., 2, 1))))))] )"
+              then: [t: "zo"]      # phrase("the root 'of' 7")
+              else: [t: "z"]      # phrase("the root 'of' x")
   - x: "*[1]"
   - pause: short
   - test:
       if: "not(IsNode(*[1],'leaf')) or $Impairment = 'Blindness'"
-      then: [t: "end root", pause: medium] # phrase("root of x 'end root symbol'")
+      then: [t: "koniec odmocniny", pause: medium] # phrase("root of x 'end root symbol'")
 
 # not sure what really should be said for these since we should not assume they are square roots
 - name: literal-default
   tag: mroot
   match: "."
   replace:
-  - test:
-      if: "$Verbosity!='Terse'"
-      then: [ot: "the"]   # phrase("'the' root of x")
-  - t: "root with index" # phrase("the 'root with index' 3 of 5")
+  - t: "odmocnina s odmocniteľom" # phrase("the 'root with index' 3 of 5")
   - x: "*[1]"
   - pause: short
-  - t: "of"              # phrase("the root 'of' x")
+  - t: "z"              # phrase("the root 'of' x")
   - x: "*[2]"
   - pause: short
   - test:
       if: "not(IsNode(*[2],'leaf'))"
-      then: [t: "end root symbol"] # phrase("root of x 'end root symbol'")
+      then: [t: "koniec odmocniny"] # phrase("root of x 'end root symbol'")
 
 
 - name: simple-sub
@@ -167,7 +182,7 @@
   match: "count(*)=2 and *[2][self::m:mrow and *[2][.='⁣']]"
   replace:
   - x: "*[1]"
-  - t: "sub"               # phrase(x 'sub' 2)
+  - t: "index"               # phrase(x 'sub' 2)
   - x: "*[2]"
   - pause: short
 
@@ -176,7 +191,7 @@
   match: "."
   replace:
   - x: "*[1]"
-  - t: "sub"               # phrase(x 'sub' 2)
+  - t: "index"               # phrase(x 'sub' 2)
   - x: "*[2]"
   - pause: short
 
@@ -189,7 +204,7 @@
   - x: "*[1]"
   - test:
       if: "not($Verbosity='Terse' and *[2][self::m:mn and not(translate(., '.,', '')!=.)])"  # just say "x 1" for terse vs "x sub 1"
-      then: [t: "sub"]      # phrase(x 'sub' 2)
+      then: [t: "index"]      # phrase(x 'sub' 2)
   - x: "*[2]"
 
 
@@ -201,7 +216,7 @@
   - test:
       if: "name(.)='msubsup'"
       then:
-      - t: "sub"          # phrase(x 'sub' 2)
+      - t: "index"          # phrase(x 'sub' 2)
       - x: "*[2]"
   - test:
       if: "*[last()][translate(., '′″‴⁗†‡°*', '')='']"
@@ -209,21 +224,21 @@
       else_test:
           if: "ancestor-or-self::*[contains(@data-intent-property, ':literal:')]"  # FIX: is this test necessary?
           then:
-          - t: "super"      # phrase(x 'super' 2)
+          - t: "horný index"      # phrase(x 'super' 2)
           - x: "*[last()]"
           - test:
               if: "not(IsNode(*[last()], 'simple')) or $Impairment = 'Blindness'"
-              then: [t: "end super"]      # phrase(x super 2 'end of super')
+              then: [t: "koniec horného indexu"]      # phrase(x super 2 'end of super')
           else:
           - test:
               if: "$Verbosity='Verbose'"
-              then: [t: "superscript"]
-              else: [t: "super"]
+              then: [t: "horný index"]
+              else: [t: "horný index"]
           - x: "*[last()]"
           - test:
               if: "$Verbosity='Verbose'"
-              then: [t: "end superscript"]
-              else: [t: "end super"]
+              then: [t: "koniec horného indexu"]
+              else: [t: "koniec horného indexu"]
 
 - name: default
   tag: munder
@@ -284,10 +299,10 @@
   replace:
   - with:
       variables:
-      - PreSubscript: "IfThenElse($Verbosity='Verbose', 'pre subscript', 'pre sub')"
-      - PreSuperscript: "IfThenElse($Verbosity='Verbose', 'pre superscript', 'pre super')"
-      - PostSubscript: "IfThenElse($Verbosity='Verbose', 'subscript', 'sub')"
-      - PostSuperscript: "IfThenElse($Verbosity='Verbose', 'superscript', 'super')"
+      - PreSubscript: "IfThenElse($Verbosity='Verbose', 'ľavý dolný index', 'ľavý dolný index')"
+      - PreSuperscript: "IfThenElse($Verbosity='Verbose', 'ľavý horný index', 'ľavý horný index')"
+      - PostSubscript: "IfThenElse($Verbosity='Verbose', 'dolný index', 'index')"
+      - PostSuperscript: "IfThenElse($Verbosity='Verbose', 'horný index', 'horný index')"
       replace:
       - mmultiscripts:
           process-order: [base, prescripts, postscripts]
@@ -296,22 +311,22 @@
           - test: # only bother announcing if there is more than one prescript pair
               if: "count($Prescripts) > 2"
               then:
-              - t: "with"      # phrase(substitute x 'with' y)
+              - t: "s"      # phrase(substitute x 'with' y)
               - x: "count($Prescripts) div 2"
-              - t: "prescripts"      # phrase(in this equation certain 'prescripts' apply)
+              - t: "ľavými indexmi"      # phrase(in this equation certain 'prescripts' apply)
               - pause: short
           prescript-sub:
           - x: "$PreSubscript"
           - test:
               if: "$Subscript[self::m:none]"
-              then: [t: "none"]
+              then: [t: "žiadny"]
               else: [x: "$Subscript"]
           prescript-super:
-          - t: "and"      # phrase(10 is greater than 8 'and' less than 15)
+          - t: "a"      # phrase(10 is greater than 8 'and' less than 15)
           - x: "$PreSuperscript"
           - test:
               if: "$Superscript[self::m:none]"
-              then: [t: "none"]
+              then: [t: "žiadny"]
               else: [x: "$Superscript"]
           - test:
               # Pause after each pair except the last when there are multiple pairs;
@@ -324,22 +339,22 @@
               then:
               - test:
                   if: "$Prescripts"
-                  then: [t: "and"]      # phrase(10 is greater than 8 'and' less than 15)
-              - t: "with"      # phrase(substitute x 'with' y)
+                  then: [t: "a"]      # phrase(10 is greater than 8 'and' less than 15)
+              - t: "s"      # phrase(substitute x 'with' y)
               - x: "count($Postscripts) div 2"
-              - t: "postscripts"      # phrase(this material includes several 'postscripts')
+              - t: "pravými indexmi"      # phrase(this material includes several 'postscripts')
               - pause: short
           - x: "$PostSubscript"
           - test:
               if: "$Subscript[self::m:none]"
-              then: [t: "none"]
+              then: [t: "žiadny"]
               else: [x: "$Subscript"]
           postscript-super:
-          - t: "and"      # phrase(10 is greater than 8 'and' less than 15)
+          - t: "a"      # phrase(10 is greater than 8 'and' less than 15)
           - x: "$PostSuperscript"
           - test:
               if: "$Superscript[self::m:none]"
-              then: [t: "none"]
+              then: [t: "žiadny"]
               else: [x: "$Superscript"]
 
 - name: default

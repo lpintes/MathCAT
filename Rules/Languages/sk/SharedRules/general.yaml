@@ -237,16 +237,16 @@
   - x: "*[1]"
   - test:
       if: "$Verbosity='Verbose'"
-      then: [t: "subscript"]      # phrase(a 'subscript' may be used to indicate an index)
-      else: [t: "sub"]      # phrase(the result is 'sub' optimal)
+      then: [t: "dolný index"]      # phrase(a 'subscript' may be used to indicate an index)
+      else: [t: "index"]      # phrase(the result is 'sub' optimal)
   - x: "*[2]"
   - test:
       if: "not(IsNode(*[2],'leaf') and $Impairment = 'Blindness')"
       then:
       - test:
           if: "$Verbosity='Verbose'"
-          then: [t: "end subscript"]      # phrase(this is the 'end subscript' position)
-          else: [t: "end sub"]      # phrase(this is the 'end sub' position)
+          then: [t: "koniec dolného indexu"]      # phrase(this is the 'end subscript' position)
+          else: [t: "koniec indexu"]      # phrase(this is the 'end sub' position)
       - pause: short
       else_test:
           if: "*[2][self::m:mi]"   # need a pause in "x sub k prime" so the prime is not associated with the 'k'
@@ -255,8 +255,8 @@
       if: "name(.)='say-super'"
       then_test:
         if: "$Verbosity='Verbose'"
-        then: [t: "superscript"]      # phrase(a 'superscript' number indicates raised to a power)
-        else: [t: "super"]      # phrase(this is a 'super' set of numbers)
+        then: [t: "horný index"]      # phrase(a 'superscript' number indicates raised to a power)
+        else: [t: "horný index"]      # phrase(this is a 'super' set of numbers)
   - x: "*[3]"
   - pause: short
 

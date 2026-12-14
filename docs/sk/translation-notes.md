@@ -310,6 +310,37 @@ now `T:` and all 58 items have `approved:` texts.
 - ± (voc-012): "plus alebo mínus" (reviewer proposal), because "a plus mínus b"
   can also mean a + (−b). Accepted although the user generally prefers short
   readings.
+- Powers, roots and scripts (user decisions 2026-12-14, before the group review;
+  all words still `t:`; review package `docs/sk/review/powers-roots.yaml`):
+  - Integer exponents: "na" + feminine ordinal in the accusative ("x na druhú",
+    "3 na piatu", "3 na nultú", "3 na mínus druhú"), from the new
+    `PowerAccusative` dictionary in `definitions.yaml` (0-19, tens, 100, 1000).
+    Other integers (21) and decimals: "umocnené na 21". Letter exponent:
+    "x na n-tú". Slovak has no "squared"/"cubed": ClearSpeak_Exponents Auto,
+    Ordinal and OrdinalPower all say "na druhú" (OrdinalPower: user chose the
+    same as Ordinal, not "na druhú mocninu"). AfterPower: "x umocnené na 2".
+  - Compound exponents: "umocnené na exponent, ..., koniec exponentu" (user
+    chose this over Lambda's "koniec mocniny"). Every non-leaf exponent ends
+    with "koniec exponentu", because Slovak has no closing word like the
+    English "power"; after "na exponent," the exponent is read in the
+    nominative ("na exponent, jedna tretina").
+  - Roots: "druhá / tretia / deviata / n-tá odmocnina z x"; other indices
+    "odmocnina s odmocniteľom n plus 1, z x"; ClearSpeak RootEnd
+    "koniec odmocniny"; PosNegSqRoot "kladná / záporná druhá odmocnina". No
+    article ("the") anywhere.
+  - "zo" instead of "z" when the radicand is spoken from a word beginning with
+    s, z, š, ž (user: "z 7" sounds bad). Rules check the first leaf, if nothing
+    is spoken before it: numbers starting with 4, 6, 7, also 14, 16, 17,
+    100-199 and 100 000-199 999, and the letters s, z, š, ž, σ, ζ. Before a
+    fraction, minus or fence the rules say "z" (known limitation). The test is
+    copied into the square-root and root rules of both styles and the literal
+    msqrt rule.
+  - Prefix minus: "mínus" (English "negative"); prefix plus "plus".
+  - Subscripts: "x index 1" (Verbose "x dolný index 1"), end "koniec indexu"
+    ("koniec dolného indexu" when Verbose); Terse "x 1". Superscripts that are
+    not powers: "horný index", "koniec horného indexu". Prescripts: "ľavý
+    dolný index", "ľavý horný index"; several pairs "s 2 ľavými indexmi",
+    "pravými indexmi"; empty script "žiadny".
 
 ## Differences from Lambda 2015 (for reference only)
 
@@ -363,6 +394,42 @@ report the same grammar errors in every package.
 4. Navigation and overview: `navigate.yaml`, `overview.yaml`.
 5. `unicode-full.yaml`: recognisable symbols only.
 6. Final: user testing with NVDA, final audit, upstream pull request.
+
+## Open items by topic
+
+Everything put off to a later topic is listed here, under the topic that
+will handle it, so nothing is lost and closed topics are not reopened. When
+a topic starts, its list here is the first input; when it closes, its list
+is emptied (the items move to "Terminology decisions" or "Status").
+
+Closed topics are guarded by their Slovak test goldens: a later change that
+alters an approved reading makes `cargo test` fail. Then either the change
+is a bug (fix the rule) or it is intended (only the changed items go to the
+group again, as the generator shows them).
+
+- Powers, roots and scripts (current topic): the two SimpleSpeak
+  `deeply_nested_*_msqrt` tests in `mfrac.rs`; check whether the literal
+  `mroot` rule in `SharedRules/default.yaml` speaks base and index in the
+  right order (it says "root with index" `*[1]` "of" `*[2]`, as `en` does).
+- Functions: "f od x" (U+2061 rule in `unicode.yaml`) and a pause so that
+  "f x" is not heard as "f krát x"; the pause after multi-word function names
+  (voc-053/054); arcsin/arctg spoken as letters; gcd/lcm as NSD/NSN; "cotg"
+  not matched by the cot rule; hyperbolic sec/csc and "Log" in `general.yaml`
+  still `t:`; powers of functions (sin² x, proposal "sínus na druhú x",
+  rules `function-power`, `function-squared-or-cubed`); f(x) tests in `mfrac.rs`.
+- Sums, products and limits: binomial coefficient tests in `mfrac.rs`.
+- Calculus: texts in `SharedRules/calculus.yaml`; primes ′ ″ ‴
+  (`unicode-full.yaml`, still English "prime"; NVDA "indexová čiarka",
+  Lambda "apostrof", spoken "f čiarka" unsourced).
+- Units and numbers: "za" in `per-fraction`; units tests in `mfrac.rs`;
+  Slovak values of `CompoundUnitPlural`, `NumberlessUnitPlural`,
+  `VariableBeforeUnitPlural`; `SharedRules/elem-math.yaml` and its
+  definitions block.
+- Navigation and overview (phase 4): navigation words in `definitions.yaml`;
+  `overview.yaml` (also its fraction words).
+- `unicode-full.yaml` (phase 5): ⅟ and the U+2B05-2B07 arrows.
+- Not assigned yet: the U+2064 fallback "a"; literal `mfrac` in
+  `SharedRules/default.yaml`.
 
 ## Fork and upstream sync
 
