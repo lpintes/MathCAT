@@ -322,11 +322,11 @@
     # "celé" agrees with the whole part (jedna celá, tri celé, päť celých)
     - test:
       - if: "preceding-sibling::*[1][self::m:mn][.='1']"
-        then: [t: "celá"]
+        then: [T: "celá"]
       - else_if: "preceding-sibling::*[1][self::m:mn][. >= 2 and . <= 4]"
-        then: [t: "celé"]
+        then: [T: "celé"]
       - else_if: "preceding-sibling::*[1][self::m:mn]"
-        then: [t: "celých"]
+        then: [T: "celých"]
       - else: [t: "a"]
  - "ℂℕℚℝℤ":     # here we rely on this running through the table again to speak "cap xxx"
     - T: "dvojito prečiarknuté"

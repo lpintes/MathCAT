@@ -106,7 +106,7 @@ escaped text, without speech); useful for seeding item YAML from tests.
   `items` with `id`, `mathml`, optional `note`, `styles`, `prefs`, `approved`).
   `docs/sk/review/fractions.yaml` is the first topic package (31 items, seeded
   from the sk `mfrac.rs` tests; units, binomials and f(x) left out as known
-  issues). Not sent yet (2026-11-17).
+  issues). Sent, reviewed in two rounds, closed 2026-12-14 (all 31 approved).
 - Build a package:
   `MATHCAT_IGNORE_USER_PREFS=1 cargo run --bin review-package -- docs/sk/review/fractions.yaml`.
   Output goes to `target/review/<topic file stem>.html` unless `-o` is given.
@@ -333,8 +333,9 @@ nothing has to be changed or asked because of them, and our decisions stay.
   ("od" and "zo" are not wanted).
 - Fractions: Lambda simple fraction "zlomková čiara", compound fraction
   "zložený zlomok čitateľ ... menovateľ ... koniec zlomku"; ours "lomeno",
-  "zlomok ... lomeno ... koniec zlomku". This one is already asked in the
-  fractions package (see "Fraction words"), the group's reply decides it.
+  "zlomok ... lomeno ... koniec zlomku". Decided by the group (option C, see
+  "Compound fractions"): compound fractions now use "zložený zlomok" and
+  "zlomková čiara" as in Lambda; simple fractions keep "lomeno".
 - Number sets: Lambda ℕ "množina prirodzených čísel" / brief "prirodzené
   čísla"; ours "prirodzené čísla" in both styles (as Lambda's brief form).
 
@@ -455,6 +456,27 @@ report the same grammar errors in every package.
   ported by hand. New `en` tests `repeating_decimal_one_dot` and
   `not_repeating_decimal_dots` copied into `sk/elem_math.rs` (English goldens).
   sk tests 191 pass / 471 fail of 662; nothing that passed before fails.
+- Fractions topic closed (2026-12-14). All three open questions answered (see
+  "Fractions package, review round 2" and "Compound fractions" above). Closing
+  followed "After review":
+  - `docs/sk/review/fractions.yaml`: `approved:` for all 31 items (the
+    current output, nobody objected); final check package
+    `target/review/fractions-final.html` (`--all`).
+  - `t:` -> `T:` for the reviewed fraction words in `ClearSpeak_Rules.yaml`,
+    `SimpleSpeak_Rules.yaml` (lomeno, zlomková čiara, hlavná zlomková čiara,
+    zlomok, zložený zlomok, koniec zlomku, zlomok s čitateľom, a menovateľom,
+    numerators jedna/dve, the dropped numerator 1) and `unicode.yaml` U+2064
+    (celá/celé/celých). The fraction nouns in the `Fraction*` dictionaries of
+    `definitions.yaml` (jednina ... milióntina) are approved too, but stay
+    untagged: no language tags a whole map, and `en` has no such keys, so the
+    audit does not compare them.
+  - Still `t:` (not in the package): "za" in `per-fraction` (units topic), the
+    U+2064 fallback "a", `overview.yaml`, literal mfrac in
+    `SharedRules/default.yaml`, ⅟ in `unicode-full.yaml`.
+  - Goldens of 28 tests in sk `ClearSpeak/mfrac.rs` and `SimpleSpeak/mfrac.rs`
+    are Slovak now (user approved). Still English: units, binomials, f(x) and
+    the two SimpleSpeak tests with a fraction under a square root. sk tests 219
+    pass / 443 fail of 662; nothing that passed before fails.
 
 ## Findings and dead ends
 

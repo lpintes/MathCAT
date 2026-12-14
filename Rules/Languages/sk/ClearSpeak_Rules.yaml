@@ -161,9 +161,9 @@
   # nominative, the rest the genitive plural (päť tretín)
   - test:
     - if: "*[1]=1"
-      then: [t: "jedna"]
+      then: [T: "jedna"]
     - else_if: "*[1]=2"
-      then: [t: "dve"]
+      then: [T: "dve"]
     - else: [x: "*[1]"]
   - test:
     - if: "*[1]=1"
@@ -182,23 +182,23 @@
   - test:
       if: "$ClearSpeak_Fractions='FracOver'"
       # Slovak: no article ("the")
-      then: [t: "zlomok"]      # phrase(the 'fraction' with 3 over 4)
+      then: [T: "zlomok"]      # phrase(the 'fraction' with 3 over 4)
   - x: "*[1]"
   # Slovak: "lomeno" only for a fraction without a nested fraction; the bar of a compound
   # fraction is "hlavná zlomková čiara", the bars of the fractions inside it "zlomková čiara"
   - test:
     - if: "ancestor::m:fraction"
-      then: [t: "zlomková čiara"]      # phrase(the fraction 3 'over' 4)
+      then: [T: "zlomková čiara"]      # phrase(the fraction 3 'over' 4)
     - else_if: "descendant::m:fraction"
-      then: [t: "hlavná zlomková čiara"]      # phrase(the fraction 3 'over' 4)
-    - else: [t: "lomeno"]      # phrase(the fraction 3 'over' 4)
+      then: [T: "hlavná zlomková čiara"]      # phrase(the fraction 3 'over' 4)
+    - else: [T: "lomeno"]      # phrase(the fraction 3 'over' 4)
   - x: "*[2]"
   - test:
       # very ugly!!! -- replicate nested ordinal fraction as they are an exception
       if: "$ClearSpeak_Fractions='OverEndFrac' or ($ClearSpeak_Fractions='EndFrac' and not( ($ClearSpeak_Fractions='Auto' or $ClearSpeak_Fractions='Ordinal' or $ClearSpeak_Fractions='EndFrac') and *[1][*[1][self::m:mn][not(contains(., '.')) and ($ClearSpeak_Fractions='Ordinal' or text()<20)]   and *[2][self::m:mn][not(contains(., '.')) and ($ClearSpeak_Fractions='Ordinal' or (2<= text() and text()<=10))] ] and *[2][*[1][self::m:mn][not(contains(., '.')) and ($ClearSpeak_Fractions='Ordinal' or text()<20)]   and *[2][self::m:mn][not(contains(., '.')) and ($ClearSpeak_Fractions='Ordinal' or (2<= text() and text()<=10))] ] ) )"
       then:
       - pause: short
-      - t: "koniec zlomku"      # phrase(7 over 8 'end fraction')
+      - T: "koniec zlomku"      # phrase(7 over 8 'end fraction')
       - pause: short
 
 - # fraction with text or numbers followed by text in both numerator and denominator
@@ -223,14 +223,14 @@
   # Slovak: bar words as in fraction-over-simple
   - test:
       if: "ancestor::m:fraction"
-      then: [t: "zlomková čiara"]      # phrase(the fraction 3 'over' 4)
-      else: [t: "lomeno"]      # phrase(the fraction 3 'over' 4)
+      then: [T: "zlomková čiara"]      # phrase(the fraction 3 'over' 4)
+      else: [T: "lomeno"]      # phrase(the fraction 3 'over' 4)
   - x: "*[2]"
   - test:
       if: "$ClearSpeak_Fractions='EndFrac' or $ClearSpeak_Fractions='OverEndFrac'"
       then:
       - pause: short
-      - t: "koniec zlomku"      # phrase(7 over 8 'end fraction')
+      - T: "koniec zlomku"      # phrase(7 over 8 'end fraction')
       - pause: short
 
 - name: default
@@ -238,20 +238,20 @@
   match: "."
   replace:
   # Slovak: no article ("the")
-  - t: "zlomok s čitateľom"      # phrase(the 'fraction with numerator' 6)
+  - T: "zlomok s čitateľom"      # phrase(the 'fraction with numerator' 6)
   - test:
       if: "not(IsNode(*[1], 'simple'))"
       then: [pause: medium]
   - x: "*[1]"
   - pause: medium
-  - t: "a menovateľom"      # phrase(the fraction with numerator 5 'and denominator' 8)
+  - T: "a menovateľom"      # phrase(the fraction with numerator 5 'and denominator' 8)
   - x: "*[2]"
   - pause: long
   - test:
       if: "$ClearSpeak_Fractions='EndFrac' or $ClearSpeak_Fractions='GeneralEndFrac'"
       then:
       - pause: short
-      - t: "koniec zlomku"      # phrase(the fraction with 3 over 4 'end fraction')
+      - T: "koniec zlomku"      # phrase(the fraction with 3 over 4 'end fraction')
       - pause: short
 
 # rules for functions raised to a power

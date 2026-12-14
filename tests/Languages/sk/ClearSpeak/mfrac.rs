@@ -9,7 +9,7 @@ fn common_fraction_half() -> Result<()> {
     let expr = "<math>
                     <mfrac> <mn>1</mn> <mn>2</mn> </mfrac>
                 </math>";
-    test("sk", "ClearSpeak", expr, "1 half")?;
+    test("sk", "ClearSpeak", expr, "jedna polovica")?;
     return Ok(());
 
 }
@@ -19,7 +19,7 @@ fn common_fraction_thirds() -> Result<()> {
     let expr = "<math>
                     <mfrac> <mn>2</mn> <mn>3</mn> </mfrac>
                 </math>";
-    test("sk", "ClearSpeak", expr, "2 thirds")?;
+    test("sk", "ClearSpeak", expr, "dve tretiny")?;
     return Ok(());
 
 }
@@ -29,8 +29,8 @@ fn common_fraction_tenths() -> Result<()> {
     let expr = "<math>
                     <mfrac> <mn>17</mn> <mn>10</mn> </mfrac>
                 </math>";
-    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "Auto")], expr, "17 tenths")?;
-    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "Ordinal")], expr, "17 tenths")?;
+    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "Auto")], expr, "17 desatín")?;
+    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "Ordinal")], expr, "17 desatín")?;
     return Ok(());
 
 }
@@ -41,8 +41,8 @@ fn not_ClearSpeak_common_fraction_tenths() -> Result<()> {
     let expr = "<math>
                     <mfrac> <mn>89</mn> <mn>10</mn> </mfrac>
                 </math>";
-    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "Auto")], expr, "89 over 10")?;
-    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "Ordinal")], expr, "89 tenths")?;
+    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "Auto")], expr, "89 lomeno 10")?;
+    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "Ordinal")], expr, "89 desatín")?;
     return Ok(());
 
 }
@@ -60,16 +60,16 @@ fn non_simple_fraction() -> Result<()> {
         </mfrac>
         </mrow>
     </math>";
-    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "Auto")], expr, "the fraction with numerator; x plus y; and denominator x minus y")?;
-    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "Ordinal")], expr, "the fraction with numerator; x plus y; and denominator x minus y")?;
-    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "Over")], expr, "x plus y over x minus y")?;
-    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "FracOver")], expr, "the fraction x plus y over x minus y")?;
-    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "General")], expr, "the fraction with numerator; x plus y; and denominator x minus y")?;
-    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "EndFrac")], expr, "the fraction with numerator; x plus y; and denominator x minus y; end fraction")?;
-    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "GeneralEndFrac")], expr, "the fraction with numerator; x plus y; and denominator x minus y; end fraction")?;
-    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "OverEndFrac")], expr, "x plus y over x minus y, end fraction")?;
-    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "Per")], expr, "x plus y per x minus y")?;
-    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Verbose"),("ClearSpeak_Fractions", "Auto")], expr, "the fraction with numerator; x plus y; and denominator x minus y; end fraction")?;
+    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "Auto")], expr, "zlomok s čitateľom; x plus y; a menovateľom x mínus y")?;
+    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "Ordinal")], expr, "zlomok s čitateľom; x plus y; a menovateľom x mínus y")?;
+    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "Over")], expr, "x plus y lomeno x mínus y")?;
+    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "FracOver")], expr, "zlomok x plus y lomeno x mínus y")?;
+    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "General")], expr, "zlomok s čitateľom; x plus y; a menovateľom x mínus y")?;
+    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "EndFrac")], expr, "zlomok s čitateľom; x plus y; a menovateľom x mínus y; koniec zlomku")?;
+    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "GeneralEndFrac")], expr, "zlomok s čitateľom; x plus y; a menovateľom x mínus y; koniec zlomku")?;
+    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "OverEndFrac")], expr, "x plus y lomeno x mínus y, koniec zlomku")?;
+    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Medium"), ("ClearSpeak_Fractions", "Per")], expr, "x plus y za x mínus y")?;
+    test_prefs("sk", "ClearSpeak", vec![("Verbosity", "Verbose"),("ClearSpeak_Fractions", "Auto")], expr, "zlomok s čitateľom; x plus y; a menovateľom x mínus y; koniec zlomku")?;
     return Ok(());
 
 }
@@ -98,7 +98,7 @@ fn mixed_number() -> Result<()> {
                     <mn>3</mn>
                     <mfrac> <mn>1</mn> <mn>2</mn> </mfrac>
                 </math>";
-    test("sk", "ClearSpeak", expr, "3 and 1 half")?;
+    test("sk", "ClearSpeak", expr, "3 celé jedna polovica")?;
     return Ok(());
 
 }
@@ -110,7 +110,7 @@ fn explicit_mixed_number() -> Result<()> {
                     <mo>&#x2064;</mo>
                     <mfrac> <mn>1</mn> <mn>8</mn> </mfrac>
                 </math>";
-    test("sk", "ClearSpeak", expr, "3 and 1 eighth")?;
+    test("sk", "ClearSpeak", expr, "3 celé jedna osmina")?;
     return Ok(());
 
 }
@@ -121,7 +121,7 @@ fn mixed_number_big() -> Result<()> {
                     <mn>3</mn>
                     <mfrac> <mn>7</mn> <mn>83</mn> </mfrac>
                 </math>";
-    test("sk", "ClearSpeak", expr, "3 and 7 over 83")?;
+    test("sk", "ClearSpeak", expr, "3 celé 7 lomeno 83")?;
     return Ok(());
 
 }
@@ -131,7 +131,7 @@ fn simple_text() -> Result<()> {
     let expr = "<math>
     <mfrac> <mi>rise</mi> <mi>run</mi> </mfrac>
                 </math>";
-    test("sk", "ClearSpeak", expr, "rise over run")?;
+    test("sk", "ClearSpeak", expr, "rise lomeno run")?;
     return Ok(());
 
 }
@@ -146,7 +146,7 @@ fn number_and_text() -> Result<()> {
                 <mn>3</mn><mtext>gallons</mtext></mrow>
             </mfrac>
         </math>";
-    test("sk", "ClearSpeak", expr, "2 miles over 3 gallons")?;
+    test("sk", "ClearSpeak", expr, "2 miles lomeno 3 gallons")?;
     return Ok(());
 
 }
@@ -172,18 +172,18 @@ fn nested_simple_fractions() -> Result<()> {
                 </mfrac>
                 </mrow>
             </math>";
-    test_prefs("sk", "ClearSpeak", vec![("ClearSpeak_Fractions", "Auto")], expr, "1 half over 2 thirds")?;
-    test_prefs("sk", "ClearSpeak", vec![("ClearSpeak_Fractions", "Ordinal")], expr, "1 half over 2 thirds")?;
-    test_prefs("sk", "ClearSpeak", vec![("ClearSpeak_Fractions", "Over")], expr, "1 over 2 over 2 over 3")?;
+    test_prefs("sk", "ClearSpeak", vec![("ClearSpeak_Fractions", "Auto")], expr, "jedna polovica hlavná zlomková čiara dve tretiny")?;
+    test_prefs("sk", "ClearSpeak", vec![("ClearSpeak_Fractions", "Ordinal")], expr, "jedna polovica hlavná zlomková čiara dve tretiny")?;
+    test_prefs("sk", "ClearSpeak", vec![("ClearSpeak_Fractions", "Over")], expr, "1 zlomková čiara 2 hlavná zlomková čiara 2 zlomková čiara 3")?;
     test_prefs("sk", "ClearSpeak", vec![("ClearSpeak_Fractions", "FracOver")], expr,
-            "the fraction the fraction 1 over 2 over the fraction 2 over 3")?;
+            "zlomok zlomok 1 zlomková čiara 2 hlavná zlomková čiara zlomok 2 zlomková čiara 3")?;
     test_prefs("sk", "ClearSpeak", vec![("ClearSpeak_Fractions", "General")], expr,
-            "the fraction with numerator the fraction with numerator 1; and denominator 2; and denominator the fraction with numerator 2; and denominator 3")?;
-    test_prefs("sk", "ClearSpeak", vec![("ClearSpeak_Fractions", "EndFrac")], expr, "1 half over 2 thirds")?;
+            "zlomok s čitateľom zlomok s čitateľom 1; a menovateľom 2; a menovateľom zlomok s čitateľom 2; a menovateľom 3")?;
+    test_prefs("sk", "ClearSpeak", vec![("ClearSpeak_Fractions", "EndFrac")], expr, "jedna polovica hlavná zlomková čiara dve tretiny")?;
     test_prefs("sk", "ClearSpeak", vec![("ClearSpeak_Fractions", "GeneralEndFrac")], expr,
-            "the fraction with numerator the fraction with numerator 1; and denominator 2; end fraction; and denominator the fraction with numerator 2; and denominator 3; end fraction; end fraction")?;
+            "zlomok s čitateľom zlomok s čitateľom 1; a menovateľom 2; koniec zlomku; a menovateľom zlomok s čitateľom 2; a menovateľom 3; koniec zlomku; koniec zlomku")?;
     test_prefs("sk", "ClearSpeak", vec![("ClearSpeak_Fractions", "OverEndFrac")], expr,
-            "1 over 2, end fraction, over 2 over 3, end fraction; end fraction")?;
+            "1 zlomková čiara 2, koniec zlomku, hlavná zlomková čiara 2 zlomková čiara 3, koniec zlomku; koniec zlomku")?;
             return Ok(());
 
 }
@@ -205,7 +205,7 @@ fn semi_nested_fraction() -> Result<()> {
                     </mfrac>
                 </mrow>
                 </math>";
-    test("sk", "ClearSpeak", expr, "2 thirds x over 6")?;
+    test("sk", "ClearSpeak", expr, "dve tretiny x hlavná zlomková čiara 6")?;
     return Ok(());
 
 }
@@ -232,7 +232,7 @@ fn general_nested_fraction() -> Result<()> {
         </mrow>
     </math>
                     ";
-    test("sk", "ClearSpeak", expr, "the fraction with numerator; 10 over n; and denominator 2 over n")?;
+    test("sk", "ClearSpeak", expr, "zlomok s čitateľom; 10 zlomková čiara n; a menovateľom 2 zlomková čiara n")?;
     return Ok(());
 
 }
@@ -259,7 +259,7 @@ fn complex_nested_fraction() -> Result<()> {
         </mrow>
     </math>
                     ";
-    test("sk", "ClearSpeak", expr, "the fraction with numerator; the fraction with numerator; n plus 10; and denominator n; and denominator 2 over n")?;
+    test("sk", "ClearSpeak", expr, "zlomok s čitateľom; zlomok s čitateľom; n plus 10; a menovateľom n; a menovateľom 2 zlomková čiara n")?;
     return Ok(());
 
 }

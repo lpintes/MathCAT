@@ -97,11 +97,11 @@
   # number ("tri celé jedna polovica")
   - test:
     - if: "*[1]=1 and not(preceding-sibling::*[1][self::m:mo][.='⁤'])"
-      then: [t: ""]
+      then: [T: ""]
     - else_if: "*[1]=1"
-      then: [t: "jedna"]
+      then: [T: "jedna"]
     - else_if: "*[1]=2"
-      then: [t: "dve"]
+      then: [T: "dve"]
     - else: [x: "*[1]"]
   - test:
     - if: "*[1]=1"
@@ -122,9 +122,9 @@
   # Slovak: same numerator and noun forms as common-fraction
   - test:
     - if: "*[1]=1"
-      then: [t: "jedna"]
+      then: [T: "jedna"]
     - else_if: "*[1]=2"
-      then: [t: "dve"]
+      then: [T: "dve"]
     - else: [x: "*[1]"]
   - test:
     - if: "*[1]=1"
@@ -162,8 +162,8 @@
   # Slovak: "zlomková čiara" inside a compound fraction (see the default rule)
   - test:
       if: "ancestor::m:fraction"
-      then: [t: "zlomková čiara"]      # phrase(the fraction 3 'over' 4)
-      else: [t: "lomeno"]      # phrase(the fraction 3 'over' 4)
+      then: [T: "zlomková čiara"]      # phrase(the fraction 3 'over' 4)
+      else: [T: "lomeno"]      # phrase(the fraction 3 'over' 4)
   - x: "*[2]"
   - pause: short
 
@@ -179,8 +179,8 @@
       then:
       - test:
           if: "descendant::m:fraction"
-          then: [t: "zložený zlomok"]      # phrase(the 'compound fraction' 3 over 4)
-          else: [t: "zlomok"]      # phrase(the 'fraction' 3 over 4)
+          then: [T: "zložený zlomok"]      # phrase(the 'compound fraction' 3 over 4)
+          else: [T: "zlomok"]      # phrase(the 'fraction' 3 over 4)
   - pause: short
   - x: "*[1]"
   - test:
@@ -188,10 +188,10 @@
       then: [pause: short]
   - test:
     - if: "ancestor::m:fraction"
-      then: [t: "zlomková čiara"]      # phrase(the fraction 3 'over' 4)
+      then: [T: "zlomková čiara"]      # phrase(the fraction 3 'over' 4)
     - else_if: "descendant::m:fraction"
-      then: [t: "hlavná zlomková čiara"]      # phrase(the fraction 3 'over' 4)
-    - else: [t: "lomeno"]      # phrase(the fraction 3 'over' 4)
+      then: [T: "hlavná zlomková čiara"]      # phrase(the fraction 3 'over' 4)
+    - else: [T: "lomeno"]      # phrase(the fraction 3 'over' 4)
   - test:
       if: "not(IsNode(*[2],'leaf'))"
       then: [pause: short]
@@ -199,7 +199,7 @@
   - pause: short
   - test:
       if: "$Impairment = 'Blindness'"
-      then: [t: "koniec zlomku"]      # phrase(start 7 over 8 'end of fraction')
+      then: [T: "koniec zlomku"]      # phrase(start 7 over 8 'end of fraction')
   - pause: medium
 
 # rules for functions raised to a power

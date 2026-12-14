@@ -10,94 +10,162 @@ items:
   - id: frac-001
     note: One half.
     mathml: <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>
+    approved:
+      ClearSpeak: "jedna polovica"
+      SimpleSpeak: "polovica"
   - id: frac-002
     note: Two thirds. The numerators 1 and 2 are words (jedna, dve), other numerators are digits.
     mathml: <math><mfrac><mn>2</mn><mn>3</mn></mfrac></math>
+    approved:
+      ClearSpeak: "dve tretiny"
+      SimpleSpeak: "dve tretiny"
   - id: frac-003
     note: Three quarters (numerators 2 to 4 take the nominative plural).
     mathml: <math><mfrac><mn>3</mn><mn>4</mn></mfrac></math>
+    approved:
+      ClearSpeak: "3 štvrtiny"
+      SimpleSpeak: "3 štvrtiny"
   - id: frac-004
     note: Five sixths (numerators from 5 take the genitive plural).
     mathml: <math><mfrac><mn>5</mn><mn>6</mn></mfrac></math>
+    approved:
+      ClearSpeak: "5 šestín"
+      SimpleSpeak: "5 šestín"
   - id: frac-005
     note: Seventeen tenths.
     mathml: <math><mfrac><mn>17</mn><mn>10</mn></mfrac></math>
+    approved:
+      ClearSpeak: "17 desatín"
+      SimpleSpeak: "17 desatín"
   - id: frac-006
     note: Large numerator. In ClearSpeak (default setting) and SimpleSpeak it is read with "lomeno".
     mathml: <math><mfrac><mn>89</mn><mn>10</mn></mfrac></math>
+    approved:
+      ClearSpeak: "89 lomeno 10"
+      SimpleSpeak: "89 lomeno 10"
   - id: frac-007
     note: Large numerator, ClearSpeak with the setting "Ordinal" (always read with fraction nouns).
     styles: [ClearSpeak]
     prefs:
       ClearSpeak_Fractions: Ordinal
     mathml: <math><mfrac><mn>89</mn><mn>10</mn></mfrac></math>
+    approved:
+      ClearSpeak: "89 desatín"
   - id: frac-008
     note: Denominators 20, 50, 100, 1000 and one million, ClearSpeak "Ordinal".
     styles: [ClearSpeak]
     prefs:
       ClearSpeak_Fractions: Ordinal
     mathml: <math><mfrac><mn>1</mn><mn>20</mn></mfrac><mo>,</mo><mfrac><mn>7</mn><mn>50</mn></mfrac><mo>,</mo><mfrac><mn>25</mn><mn>100</mn></mfrac><mo>,</mo><mfrac><mn>3</mn><mn>1000</mn></mfrac><mo>,</mo><mfrac><mn>2</mn><mn>1000000</mn></mfrac></math>
+    approved:
+      ClearSpeak: "jedna dvadsatina čiarka, 7 päťdesiatin čiarka, 25 stotín čiarka, 3 tisíciny čiarka, dve milióntiny"
   - id: frac-009
-    note: Denominator 1, ClearSpeak "Ordinal". Is "5 celkov" right, or should it be read "5 lomeno 1"?
+    note: Denominator 1, ClearSpeak "Ordinal". Read "5 jednín" (decided 2026-12-11); the default setting reads it the same way.
     styles: [ClearSpeak]
     prefs:
       ClearSpeak_Fractions: Ordinal
     mathml: <math><mfrac><mn>5</mn><mn>1</mn></mfrac></math>
+    approved:
+      ClearSpeak: "5 jednín"
   - id: frac-010
-    note: Denominators like 21 or 58 have no fraction noun yet, so they are read with "lomeno". Do you use words like "dvadsaťjednina"? Please give a source if you know one.
+    note: Denominators like 21 or 58 have no fraction noun, so they are read with "lomeno" (accepted in review round 2).
     styles: [ClearSpeak]
     prefs:
       ClearSpeak_Fractions: Ordinal
     mathml: <math><mfrac><mn>3</mn><mn>21</mn></mfrac><mo>,</mo><mfrac><mn>3</mn><mn>58</mn></mfrac></math>
+    approved:
+      ClearSpeak: "3 lomeno 21 čiarka, 3 lomeno 58"
 
   # Mixed numbers.
   - id: frac-011
     note: Mixed number three and a half.
     mathml: <math><mn>3</mn><mfrac><mn>1</mn><mn>2</mn></mfrac></math>
+    approved:
+      ClearSpeak: "3 celé jedna polovica"
+      SimpleSpeak: "3 celé jedna polovica"
   - id: frac-012
     note: Mixed number marked explicitly with an invisible plus.
     mathml: <math><mn>3</mn><mo>&#x2064;</mo><mfrac><mn>1</mn><mn>8</mn></mfrac></math>
+    approved:
+      ClearSpeak: "3 celé jedna osmina"
+      SimpleSpeak: "3 celé jedna osmina"
   - id: frac-013
     note: Mixed number with a large denominator.
     mathml: <math><mn>3</mn><mfrac><mn>7</mn><mn>83</mn></mfrac></math>
+    approved:
+      ClearSpeak: "3 celé 7 lomeno 83"
+      SimpleSpeak: "3 celé 7 lomeno 83"
   - id: frac-014
     note: Mixed numbers with denominators 20 and 100.
     mathml: <math><mn>2</mn><mfrac><mn>1</mn><mn>20</mn></mfrac><mo>,</mo><mn>3</mn><mfrac><mn>25</mn><mn>100</mn></mfrac></math>
+    approved:
+      ClearSpeak: "2 celé 1 lomeno 20, čiarka; 3 celé 25 lomeno 100"
+      SimpleSpeak: "2 celé jedna dvadsatina, čiarka; 3 celé 25 stotín"
 
   # Fractions with letters and expressions.
   - id: frac-015
     note: Letters only.
     mathml: <math><mfrac><mi>a</mi><mi>b</mi></mfrac></math>
+    approved:
+      ClearSpeak: "a lomeno b"
+      SimpleSpeak: "a lomeno b"
   - id: frac-016
     note: Sums in the numerator and the denominator, default settings.
     mathml: <math><mfrac><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><mrow><mi>x</mi><mo>-</mo><mi>y</mi></mrow></mfrac></math>
+    approved:
+      ClearSpeak: "zlomok s čitateľom; x plus y; a menovateľom x mínus y"
+      SimpleSpeak: "zlomok, x plus y, lomeno, x mínus y, koniec zlomku"
   - id: frac-017
     note: Simple numerator, sum in the denominator.
     mathml: <math><mfrac><mi>x</mi><mrow><mi>x</mi><mo>-</mo><mi>y</mi></mrow></mfrac></math>
+    approved:
+      ClearSpeak: "zlomok s čitateľom x; a menovateľom x mínus y"
+      SimpleSpeak: "zlomok, x lomeno, x mínus y, koniec zlomku"
   - id: frac-018
     note: Sum in the numerator, simple denominator.
     mathml: <math><mfrac><mrow><mi>x</mi><mo>-</mo><mi>y</mi></mrow><mi>x</mi></mfrac></math>
+    approved:
+      ClearSpeak: "zlomok s čitateľom; x mínus y; a menovateľom x"
+      SimpleSpeak: "zlomok, x mínus y, lomeno x, koniec zlomku"
   - id: frac-019
     note: Fraction inside the numerator of another fraction.
     mathml: <math><mfrac><mrow><mi>x</mi><mo>+</mo><mfrac><mn>1</mn><mi>y</mi></mfrac></mrow><mrow><mi>x</mi><mo>-</mo><mi>y</mi></mrow></mfrac></math>
+    approved:
+      ClearSpeak: "zlomok s čitateľom; x plus 1 zlomková čiara y; a menovateľom x mínus y"
+      SimpleSpeak: "zložený zlomok, x plus, zlomok, 1 zlomková čiara y, koniec zlomku; hlavná zlomková čiara, x mínus y, koniec zlomku"
   - id: frac-020
     note: A common fraction times x, over 6.
     mathml: <math><mfrac><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac><mi>x</mi></mrow><mn>6</mn></mfrac></math>
+    approved:
+      ClearSpeak: "dve tretiny x hlavná zlomková čiara 6"
+      SimpleSpeak: "zložený zlomok, dve tretiny x, hlavná zlomková čiara 6, koniec zlomku"
   - id: frac-021
     note: Two common fractions, one over the other, default settings.
     mathml: <math><mfrac><mfrac><mn>1</mn><mn>2</mn></mfrac><mfrac><mn>2</mn><mn>3</mn></mfrac></mfrac></math>
+    approved:
+      ClearSpeak: "jedna polovica hlavná zlomková čiara dve tretiny"
+      SimpleSpeak: "zložený zlomok, polovica, hlavná zlomková čiara, dve tretiny, koniec zlomku"
   - id: frac-022
     note: Fractions with letters, one over the other.
     mathml: <math><mfrac><mfrac><mn>10</mn><mi>n</mi></mfrac><mfrac><mn>2</mn><mi>n</mi></mfrac></mfrac></math>
+    approved:
+      ClearSpeak: "zlomok s čitateľom; 10 zlomková čiara n; a menovateľom 2 zlomková čiara n"
+      SimpleSpeak: "zložený zlomok, zlomok, 10 zlomková čiara n, koniec zlomku; hlavná zlomková čiara, zlomok, 2 zlomková čiara n, koniec zlomku; koniec zlomku"
   - id: frac-023
     note: Fraction with a sum, over a simple fraction.
     mathml: <math><mfrac><mfrac><mrow><mi>n</mi><mo>+</mo><mn>10</mn></mrow><mi>n</mi></mfrac><mfrac><mn>2</mn><mi>n</mi></mfrac></mfrac></math>
+    approved:
+      ClearSpeak: "zlomok s čitateľom; zlomok s čitateľom; n plus 10; a menovateľom n; a menovateľom 2 zlomková čiara n"
+      SimpleSpeak: "zložený zlomok, zlomok, n plus 10, zlomková čiara n, koniec zlomku; hlavná zlomková čiara, zlomok, 2 zlomková čiara n, koniec zlomku; koniec zlomku"
   - id: frac-024
     note: Default settings, verbosity "Verbose" (adds the end of the fraction).
     styles: [ClearSpeak, SimpleSpeak]
     prefs:
       Verbosity: Verbose
     mathml: <math><mfrac><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><mrow><mi>x</mi><mo>-</mo><mi>y</mi></mrow></mfrac></math>
+    approved:
+      ClearSpeak: "zlomok s čitateľom; x plus y; a menovateľom x mínus y; koniec zlomku"
+      SimpleSpeak: "zlomok, x plus y, lomeno, x mínus y, koniec zlomku"
 
   # ClearSpeak settings for fractions (ClearSpeak_Fractions). Each item shows one setting.
   - id: frac-025
@@ -106,39 +174,53 @@ items:
     prefs:
       ClearSpeak_Fractions: Over
     mathml: <math><mfrac><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><mrow><mi>x</mi><mo>-</mo><mi>y</mi></mrow></mfrac></math>
+    approved:
+      ClearSpeak: "x plus y lomeno x mínus y"
   - id: frac-026
     note: ClearSpeak setting "FracOver".
     styles: [ClearSpeak]
     prefs:
       ClearSpeak_Fractions: FracOver
     mathml: <math><mfrac><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><mrow><mi>x</mi><mo>-</mo><mi>y</mi></mrow></mfrac></math>
+    approved:
+      ClearSpeak: "zlomok x plus y lomeno x mínus y"
   - id: frac-027
     note: ClearSpeak setting "General".
     styles: [ClearSpeak]
     prefs:
       ClearSpeak_Fractions: General
     mathml: <math><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><mrow><mi>x</mi><mo>-</mo><mi>y</mi></mrow></mfrac></math>
+    approved:
+      ClearSpeak: "zlomok s čitateľom 1; a menovateľom 2; plus; zlomok s čitateľom; x plus y; a menovateľom x mínus y"
   - id: frac-028
     note: ClearSpeak setting "EndFrac".
     styles: [ClearSpeak]
     prefs:
       ClearSpeak_Fractions: EndFrac
     mathml: <math><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>+</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><mrow><mi>x</mi><mo>-</mo><mi>y</mi></mrow></mfrac></math>
+    approved:
+      ClearSpeak: "a lomeno b, koniec zlomku; plus; zlomok s čitateľom; x plus y; a menovateľom x mínus y; koniec zlomku"
   - id: frac-029
     note: ClearSpeak setting "GeneralEndFrac".
     styles: [ClearSpeak]
     prefs:
       ClearSpeak_Fractions: GeneralEndFrac
     mathml: <math><mfrac><mfrac><mn>1</mn><mn>2</mn></mfrac><mfrac><mn>2</mn><mn>3</mn></mfrac></mfrac></math>
+    approved:
+      ClearSpeak: "zlomok s čitateľom zlomok s čitateľom 1; a menovateľom 2; koniec zlomku; a menovateľom zlomok s čitateľom 2; a menovateľom 3; koniec zlomku; koniec zlomku"
   - id: frac-030
     note: ClearSpeak setting "OverEndFrac".
     styles: [ClearSpeak]
     prefs:
       ClearSpeak_Fractions: OverEndFrac
     mathml: <math><mfrac><mfrac><mn>1</mn><mn>2</mn></mfrac><mfrac><mn>2</mn><mn>3</mn></mfrac></mfrac></math>
+    approved:
+      ClearSpeak: "1 zlomková čiara 2, koniec zlomku, hlavná zlomková čiara 2 zlomková čiara 3, koniec zlomku; koniec zlomku"
   - id: frac-031
     note: ClearSpeak setting "Per".
     styles: [ClearSpeak]
     prefs:
       ClearSpeak_Fractions: Per
     mathml: <math><mfrac><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><mrow><mi>x</mi><mo>-</mo><mi>y</mi></mrow></mfrac></math>
+    approved:
+      ClearSpeak: "x plus y za x mínus y"
