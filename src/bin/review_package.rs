@@ -295,6 +295,10 @@ fn build_html(file: &ItemFile, cli: &Options) -> (String, usize, usize) {
     let _ = writeln!(html, "<p>Each item is a level 2 heading with its ID. Reply only about items you want \
                             to change: one line per item with the item ID, the word concerned and your proposal. \
                             Items you do not mention count as OK.</p>");
+    let _ = writeln!(html, "<p>Only the readings in the list under each formula are reviewed. The formula itself \
+                            is read by your own screen reader with your own MathCAT settings, often in English. \
+                            Numbers in this package use a decimal comma: if you hear 5,5 as 55, set the decimal \
+                            separator in your MathCAT settings to a comma; this is not an error in the package.</p>");
     if !file.known_issues.is_empty() {
         let _ = writeln!(html, "<h2>Known issues, do not report</h2>\n<ul>");
         for issue in &file.known_issues {
