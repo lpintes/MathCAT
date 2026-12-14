@@ -170,8 +170,10 @@ fn read_item_file(path: &Path) -> Result<ItemFile> {
 }
 
 // Same defaults as the language tests (tests/common/mod.rs), so the package shows what the goldens check.
+// Exception: the decimal separator is fixed to "," because items are written in Slovak notation
+// (sk "Auto" gives "," anyway); with "Auto" the English comparison read "5,5" as "55".
 fn set_base_prefs() -> Result<()> {
-    set_preference("DecimalSeparator", "Auto")?;
+    set_preference("DecimalSeparator", ",")?;
     set_preference("SpeechOverrides_CapitalLetters", "")?;
     set_preference("MathRate", "100")?;
     set_preference("PauseFactor", "100")?;
