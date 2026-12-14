@@ -92,6 +92,12 @@ never reviewed again unless the output changes.
   change: item ID, the word concerned and a proposal. Items nobody mentions
   count as approved (user, 2026-11-11). When reviewers disagree, the
   user decides; the decision and its reason go to "Terminology decisions".
+- Email subject (user, 2026-12-14), always this template so the group can
+  filter it: `MathCAT po slovensky, <N>. kolo pripomienok: <topic> #preklad`,
+  e.g. `MathCAT po slovensky, 3. kolo pripomienok: mocniny, odmocniny a indexy #preklad`.
+  The `#preklad` hashtag was requested by the group so members not interested
+  in the topic can filter it out. `<N>` counts review rounds across topics
+  (1 = glossary, 2 = fractions, 3 = powers, roots and scripts).
 - After review: fix, send a short follow-up package if outputs changed, write
   the approved texts into the YAML and into the sk test goldens, commit.
   From then on `cargo test` guards approved readings against regressions.
