@@ -456,6 +456,9 @@ report the same grammar errors in every package.
   ported by hand. New `en` tests `repeating_decimal_one_dot` and
   `not_repeating_decimal_dots` copied into `sk/elem_math.rs` (English goldens).
   sk tests 191 pass / 471 fail of 662; nothing that passed before fails.
+- Fifth upstream merge (2026-12-14, up to cdaa3633, merge 397d80bd): 2
+  commits, no conflicts, no rule or code changes (new agent skill
+  `seed-language`, removed BrailleDocs PDFs). Nothing to port.
 - Fractions topic closed (2026-12-14). All three open questions answered (see
   "Fractions package, review round 2" and "Compound fractions" above). Closing
   followed "After review":
